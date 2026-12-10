@@ -538,7 +538,6 @@
             <section class="v2-section" id="ccfa-4">
               <div class="v2-section-label"><span>04</span>系统架构</div>
               <h4>家族四组分工，绘图模块两条工具路线</h4>
-              <p>家族按四组分工：研究方向、证据构建、论文叙事、科研交付；统一前置后进入具体 skill。</p>
               <figure class="ccfa-figure wide" style="margin-top:16px"><img src="assets/ccfa/ccfa-skills-architecture.zh-CN.svg" alt="CCFA-Skills 家族架构"><figcaption>家族按四组分工：研究方向、证据构建、论文叙事、科研交付；统一前置后进入具体 skill。</figcaption></figure>
               <div class="v2-pairs" style="margin-top:16px">
                 <div class="v2-pair"><h5>方法图 → 图像模型</h5><p>方法图、架构图、流程图：让模型完成整张构图，保留紧凑、对齐、清楚连线和高信息量；不先搭矢量骨架，也不把成图重建为 SVG 或 PPT 形状。</p></div>
@@ -862,7 +861,7 @@
             <section class="v2-section" id="case-lunograph-6">
               <div class="v2-section-label"><span>06</span>评测与迭代</div>
               <h4>分层证据验收与异常处理</h4>
-              <p>交付判定不靠单一总分，靠分层证据：内容是否成立、图稿是否成立、PPT 是否可改、运行是否留下事实。11 个方面逐项有状态、位置、出错环节，是贯穿每一步的交付核对表。</p>
+              <p>交付判定不靠单一总分，靠分层证据：内容是否成立、图稿是否成立、PPT 是否可改、运行是否留下事实。11 个方面逐项有状态、位置、出错环节，是贯穿每一步的交付核对表。其中内容与科学、图稿与视觉、交付与操作三组，对应简历中的“内容、图稿、交付三层评测标准”；最终检查、评价修复与运行三个方面，负责跨层复核、修订复查与运行记录。</p>
               <div class="v2-table-wrap" style="margin-top:16px"><table class="v2-table"><thead><tr><th>方面</th><th>核对什么</th><th>怎么判</th><th>失败怎么办</th></tr></thead><tbody>
                 <tr><td colspan="4" style="background:#f5f6ef;color:#2f5b43;font-weight:600">内容与科学</td></tr>
                 <tr><td>内容</td><td>目的、重点、必要项齐；原文与图内补充分清；没有编数、漏关系或搬参考答案</td><td>程序核对精确值、引用、文件和来源；来源逐条回查；缺证据标缺失</td><td>回退补材料；缺证据标缺失</td></tr>
@@ -921,7 +920,7 @@
                 </ul></div>
                 <div class="v2-pair"><h5>个人贡献</h5><ul class="v2-list">
                   <li>研究成图生成链路的设计与落地——链路设计、输入组织、功能实现、验收口径与失败定位，把“理解 → 设计 → 材料 → 生成 → 检查 → 交付”做成可核对、可回退的闭环。</li>
-                  <li>建设素材库，支撑参考引导构图。</li>
+                  <li>建设素材库，设计参考库混合检索方案，支撑参考引导构图。</li>
                 </ul></div>
               </div>
               <div class="v2-actions" style="margin-top:16px"><button class="case-gallery-btn v2-primary" data-project="lunograph">看产品界面与图集 ↗</button></div>
@@ -981,7 +980,7 @@
     const localAnswers = [
       { keys: ['实习经历', '实习', 'inkmind', '砚思', '北大', '孵化', 'mvp'], title: '实习经历', html: '<span class="kb-line">砚思智能科技有限公司（InkMind.AI） | AI 产品研发实习生 | 2026.8-2026.11</span><p>北大视频编码国家重点实验室孵化企业</p><ul><li>参与 AI 应用与核心功能 MVP 搭建，覆盖需求拆解、模型能力集成、后端开发与产品功能实现；</li><li>负责科研绘图 Agent 项目的设计与研发，推动科研绘图场景的 AI 能力落地。</li></ul>' },
       { keys: ['腾讯课题经历', '课题经历', '腾讯', '课题', '3d', '多模态检索'], title: '腾讯课题经历', html: '<p>参与 3D 多模态检索方向研究，围绕 SOTA 模型开展技术调研、实验复现与检索效果评测，分析模型能力边界与适用场景。</p>' },
-      { keys: ['ai 实践', '其他经历', '黑客松', 'hackathon', 'ai4s', 'xbotpark', '获奖'], title: 'AI 实践', html: '<span class="kb-lead">黑客松与 AI4S 实践</span><span class="kb-sub">A. AI 原型 Hackathon</span><p>2025.11 xbotpark-华南理工 三等奖，软件赛道前三</p><p>面向家长的儿童困难识别反馈系统，能实时识别儿童日常行为、快速反馈/引导儿童困难、儿童模糊对话/求助反馈；</p><p>2025.12 xbotpark-港城 优秀奖</p><p>面向听力需求如听力下降/听障等人群的 AI 辅助眼镜，能实时识别多说话人声源并进行说话内容视觉归属，分析说话人语气、情感。</p><span class="kb-sub">B. AI4S &amp; Technical Practice</span><p>硕士在校期间，围绕医学影像、生物信息学与具身智能开展 AI 实践，涉及</p><ul><li>U-Net 残差注意力优化的肺部病灶识别</li><li>生信顶会 SpareFLIM （克服荧光寿命成像中的光子和时空稀疏度模型）的协同注意力优化</li><li>眼底病变辅助诊断 Agent</li><li>基于在线强化学习的人体运动学跳跃仿真模拟</li><li>VLM 经验驱动的抓取机器人</li></ul>' },
+      { keys: ['ai 实践', '其他经历', '黑客松', 'hackathon', 'ai4s', 'xbotpark', '获奖'], title: 'AI 实践', html: '<span class="kb-lead">黑客松与 AI4S 实践</span><span class="kb-sub">A. AI 原型 Hackathon</span><p>2025.11 xbotpark-华南理工 三等奖，软件赛道前三</p><p>面向家长的儿童行为困难识别反馈系统，能实时识别儿童日常行为、快速反馈/引导儿童困难、儿童模糊对话/求助反馈；</p><p>2025.12 xbotpark-港城 优秀奖</p><p>面向听力需求如听力下降/听障等人群的 AI 辅助眼镜，能实时识别多说话人声源并进行说话内容视觉归属，分析说话人语气、情感。</p><span class="kb-sub">B. AI4S &amp; Technical Practice</span><p>硕士在校期间，围绕医学影像、生物信息学与具身智能开展 AI 实践，涉及</p><ul><li>U-Net 残差注意力优化的肺部病灶识别</li><li>生信顶会 SpareFLIM （克服荧光寿命成像中的光子和时空稀疏度模型）的协同注意力优化</li><li>眼底病变辅助诊断 Agent</li><li>基于在线强化学习的人体运动学跳跃仿真模拟</li><li>VLM 经验驱动的抓取机器人</li></ul>' },
       { keys: ['教育经历', '教育', '学历', '电子信息', '生物医学工程', '湖北大学', '本科', '硕士', '2027'], title: '教育经历', html: '<span class="kb-line">香港城市大学（东莞）| 生物医学工程（电子信息）| 硕士</span><p>聚焦 AI4S 与机器人学等方向，系统开展深度学习、多模态模型及智能体相关实践，完成医学影像、生物信息学与具身智能等课程项目。</p><span class="kb-line">湖北大学 | 化学工程与工艺 | 本科</span><p>拓展计算机学科知识体系，自主学习数据结构、计算机网络、操作系统、计算机组成原理等课程及前后端开发，参与全国大学生算法竞赛与软件项目实践。</p>' },
       { keys: ['agent engineering', 'agent', '工作流', '编排', '上下文组织', '工具调用', '状态管理'], title: 'Agent Engineering', html: '<span class="kb-lead">从模型调用，到可靠的任务执行系统</span><p>Agent 的核心不在于让模型多轮思考，而在于让模型在明确的目标、上下文、工具和约束下，可靠地推进任务。好的 Agent Engineering，是把不确定的模型能力组织成可执行、可观察、可评估、可恢复的工作流。</p><ul><li>Workflow First：先拆任务与状态，再决定模型参与哪些环节；复杂任务分阶段编排，简单任务优先使用确定性逻辑。</li><li>Context &amp; Tool Design：按任务组织上下文、知识与工具接口，明确输入输出、权限和失败边界。</li><li>Observability：记录阶段状态、模型与工具调用、耗时、Token、异常及中间产物，让运行过程可追踪。</li><li>Evaluation &amp; Control：围绕真实任务定义验收标准，在关键节点设置校验、人工确认与失败回退，而不是只评价最终回答是否流畅。</li></ul>' },
       { keys: ['产品论', '产品设计', '产品价值', '产品', '交付标准'], title: '产品论', html: '<span class="kb-lead">从真实问题出发，而不是只从模型能力出发</span><p>AI 产品不是给现有流程套一层对话框，而是重新判断哪些环节值得交给 AI、哪些必须由确定性工具完成、哪些决策应该留给人。产品设计的核心，是把用户目标转化为清晰的任务流程、交付标准和可验证的价值。</p><ul><li>先定义问题，再选择技术：识别用户、场景与真实摩擦，判断 AI 是否带来确定性方案难以提供的增量。</li><li>围绕完整任务设计体验：不止关注生成结果，也设计输入、等待、过程反馈、修改、验收与版本管理。</li><li>明确能力边界与责任归属：区分真实数据与生成内容、自动执行与人工确认；不确定时允许追问、暂停或回退。</li><li>用结果而非演示评价产品：从正确性、可理解性、可编辑性、完成效率与失败成本等维度定义交付质量，并持续收集反馈迭代。</li></ul>' },
