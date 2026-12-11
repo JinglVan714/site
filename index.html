@@ -10,6 +10,9 @@
   <style>.hero-meta-panel { display:flex; flex-direction:column; gap:10px; justify-content:flex-end; padding:18px 0; }
 .hero-meta-panel .meta-chip { align-self:flex-start; }
 .portfolio-note { color:#6b6d63; font-size:13px; margin-top:16px; }
+.footer-links { display:inline-flex; flex-wrap:wrap; gap:4px 18px; }
+footer a:hover { color:var(--ink); text-decoration:underline; }
+#caseStore, #answerStore { display:none; }
 .v2-figgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
 .v2-figure { margin:0; }
 .v2-figure img { width:100%; display:block; border:1px solid #dce1d4; border-radius:8px; }
@@ -90,6 +93,7 @@
           <a href="https://github.com/JinglVan714" class="btn btn-secondary" target="_blank" rel="noreferrer">GitHub ↗</a>
           <a href="#portfolio" class="btn btn-primary">查看作品与经历</a>
           <a href="#ask" class="btn btn-secondary">试用 AI 问答</a>
+        <a href="full.html" class="btn btn-secondary">文字完整版</a>
         </div>
       </div>
       <div class="avatar-panel" aria-label="身份信息">
@@ -222,10 +226,654 @@
 
     <footer>
       <span>冯镜霖 · AI 作品与经历 2027</span>
-      <a href="#top">回到顶部 ↑</a>
+      <span class="footer-links"><a href="full.html">文字完整版</a><a href="#top">回到顶部 ↑</a></span>
     </footer>
   </main>
 
+  <div id="caseStore">
+<article class="v2-prd" data-case="lunograph">
+  <header class="v2-hero">
+    <div class="v2-topline"><span class="v2-status">SCIENTIFIC DRAWING AGENT · 2026</span><span>科研绘图 · 研究成图</span></div>
+    <p class="v2-summary">面向科研论文、期刊、会议与学术海报的 AI 科研图工作台</p>
+    <p class="v2-stance">过程可观察，结果可编辑。</p>
+    <dl class="v2-facts">
+      <div><dt>服务谁</dt><dd>要投顶会/期刊的论文作者、课题组和科研团队。</dd></div>
+      <div><dt>我的工作</dt><dd>研究成图生成链路的设计与落地——链路设计、输入组织、功能实现、验收口径、失败定位。</dd></div>
+    </dl>
+    <div class="v2-actions"><button class="case-gallery-btn v2-primary" data-project="lunograph">看图集 ↗</button></div>
+  </header>
+  <div class="v2-layout">
+    <nav class="v2-nav" aria-label="项目详情目录">
+      <div class="v2-nav-label">CASE STUDY · 8 SECTIONS</div>
+      <a href="#case-lunograph-1" class="active" aria-current="location"><span>01</span>项目概览</a>
+      <a href="#case-lunograph-2"><span>02</span>问题与机会</a>
+      <a href="#case-lunograph-3"><span>03</span>产品设计</a>
+      <a href="#case-lunograph-4"><span>04</span>系统架构</a>
+      <a href="#case-lunograph-5"><span>05</span>关键决策与实现</a>
+      <a href="#case-lunograph-6"><span>06</span>评测与迭代</a>
+      <a href="#case-lunograph-7"><span>07</span>最终成果</a>
+      <a href="#case-lunograph-8"><span>08</span>展望</a>
+    </nav>
+    <div class="v2-main">
+
+      <section class="v2-section" id="case-lunograph-1">
+        <div class="v2-section-label"><span>01</span>项目概览</div>
+        <h4>把研究内容变成可核对、可编辑的科研图</h4>
+        <p>LunoGraph 是面向科研论文、期刊、会议与学术海报的 AI 科研绘图系统，提供研究成图、图稿复原、视觉重构、科研图评价四大功能，将论文研究内容转化为可核对、可编辑的科研图。</p>
+        <div class="v2-pairs" style="margin-top:16px">
+          <div class="v2-pair"><h5>项目类型</h5><p>AI 产品 / Agent 系统</p></div>
+          <div class="v2-pair"><h5>业务场景</h5><p>科研论文图的生成与交付，覆盖任务/开篇、方法、方法细节、Benchmark、定性、定量、poster 七类用途。</p></div>
+        </div>
+      </section>
+
+      <section class="v2-section" id="case-lunograph-2">
+        <div class="v2-section-label"><span>02</span>问题与机会</div>
+        <h4>为什么值得做</h4>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>用户与场景</h5><p>要投顶会/期刊的论文作者、课题组与科研团队；图需进论文、答辩 PPT 与海报，后续需改标签、改尺寸、换配色。</p></div>
+          <div class="v2-pair"><h5>真实痛点</h5><p>科研插图是读者理解研究的第一入口；图读不懂，审稿人不会等到正文，图改不动，作者需在投稿前重做。作者一般具备 PPT、Illustrator、Python 能力，稀缺的是把“研究含义”翻译成“读者能读懂的视觉表达”的时间。</p></div>
+          <div class="v2-pair"><h5>现有方案不足</h5><p>结构化绘图稳定但视觉语言固定；文生图丰富但文字、表征、关系、数值不可控；位图转矢量只处理几何；文档转 PPT 优化整套演示而非单张关键图。</p></div>
+          <div class="v2-pair"><h5>AI 机会</h5><p>多模态模型已能读 PDF、看图、生图，使“先理解再画”成为可能；但“能生成”不等于“能交付”，缺一层视觉决策——先决定图该表达什么，再决定用什么画、哪些必须用真实材料、交付成什么形态。</p></div>
+          <div class="v2-pair"><h5>产品边界</h5><p>做科研图的生成与可编辑交付，不做通用 C 端设计工具；缺真实材料明确缺项，不用示意图冒充结果；参考只借视觉语言，不借数据、结论与对象身份。</p></div>
+        </div>
+      </section>
+
+      <section class="v2-section" id="case-lunograph-3">
+        <div class="v2-section-label"><span>03</span>产品设计</div>
+        <h4>六个可检查的交付步骤</h4>
+        <p>定位：过程可观察，结果可编辑。研究成图覆盖七类用途：任务/开篇、方法、方法细节、Benchmark、定性、定量、poster。生成链路拆为六个可检查的交付步骤，每步明确系统动作与用户需补充的信息。</p>
+        <ol class="v2-flow">
+          <li><span class="v2-actor">确认图意与材料缺口</span><strong>读论文</strong><p>读原文与补充，提取事实、关系、条件、材料与来源，缺项明确询问；输出论文理解结果、来源覆盖与缺失信息，每条必要内容有出处。</p></li>
+          <li><span class="v2-actor">确定阅读路径与画法</span><strong>定图意</strong><p>选阅读路径、主次、图型，给区域、对象、关系、逐字标签，写清参考借什么/不借什么；输出设计方案，每条要求有落点、每个标签有位置。</p></li>
+          <li><span class="v2-actor">区分真实材料与示意</span><strong>备材料</strong><p>数值图用真实数据 + Python，真实图按身份裁剪/嵌入，说明性素材才用图像模型；输出材料与来源，身份、参数、占地清楚，缺材料即阻塞。</p></li>
+          <li><span class="v2-actor">得到完整图稿而非素材板</span><strong>出完整图稿</strong><p>把设计变成完整构图、标签、关系、边框，必要时合成真实组件；生成结果只是候选，合成检查后才算完整图。</p></li>
+          <li><span class="v2-actor">定位问题与责任步骤</span><strong>检查</strong><p>独立读图 + 对照来源，找科学、表达、材料、尺寸问题；输出问题清单，带位置、影响、依据、责任步骤、复查条件。</p></li>
+          <li><span class="v2-actor">得到可编辑交付</span><strong>交付</strong><p>保留原设计转可编辑 PPT，支持改字、换图、改色、改箭头、版本回退；输出 PPT、渲染与对象映射，改后复查。</p></li>
+        </ol>
+        <div class="v2-figgrid">
+          <figure class="v2-figure"><img data-src="assets/lunograph/structured-studio.webp" alt="研究结构"><figcaption>研究结构：输入与出处、图稿与检查。</figcaption></figure>
+          <figure class="v2-figure"><img data-src="assets/lunograph/editor.webp" alt="编辑器"><figcaption>编辑器：结构、画布和样式面板。</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="v2-section" id="case-lunograph-4">
+        <div class="v2-section-label"><span>04</span>系统架构</div>
+        <h4>三条制作路线与素材检索</h4>
+        <p>生成链路按内容性质分流到三条制作路线，模型、数据与确定性工具各司其职，参考只借视觉语言。</p>
+        <div class="v2-table-wrap" style="margin-top:16px"><table class="v2-table"><thead><tr><th>路线</th><th>谁来做</th><th>输出</th><th>边界</th></tr></thead><tbody>
+          <tr><td>说明性视觉</td><td>图像模型</td><td>示意、机制、概念插画</td><td>不冒充真实测量、实验结果或论文结论</td></tr>
+          <tr><td>定量图</td><td>真实数据 + Python</td><td>可核对的数据图与源对象</td><td>不由图像模型重画曲线、补缺值或误差</td></tr>
+          <tr><td>真实结果</td><td>确定性裁剪/合成工具</td><td>真实输入、中间、结果图像</td><td>不美化、不改写、不拿参考图当结果</td></tr>
+        </tbody></table></div>
+        <h5 style="margin:18px 0 8px;color:#293b2a;font-size:14px">素材库与参考引导</h5>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>素材参考库：论文图素材检索</h5><p>整合 3,449 张顶会论文配图，采用 BM25 + CLIP + RRF 混合检索，支持标题、作者、关键词检索及会议、年份、录取等级和视觉模式等学术元数据筛选，为 Agent 提供论文图视觉参考。</p></div>
+          <div class="v2-pair"><h5>组件与方法知识库：可编辑组件及绘图方法检索</h5><p>整合 9 个可编辑组件及 22 份绘图方法文档，支持 Agent 检索组件用法、组合逻辑与绘图方法，为视觉设计和组件组合提供参考。</p></div>
+          <div class="v2-pair"><h5>学术元数据与分级标注</h5><p>每张参考卡片关联论文原文，记录会议、年份、作者及视觉模式标签；针对 ICLR、ICML、NeurIPS 2023–2026 的 Oral / Spotlight / Best 论文主图，分别设置金、银、红色等级角标。</p></div>
+          <div class="v2-pair"><h5>参考筛选与生成约束</h5><p>检索 6–10 张候选图及筛选可编辑组件 → 选定 1–3 张主参考 → 明确借鉴与规避点 → 冻结参考图包 → 编译生成请求。</p></div>
+        </div>
+        <div class="v2-figgrid">
+          <figure class="v2-figure"><img data-src="assets/asset-library-search.webp" alt="素材库检索"><figcaption>素材库检索：搜 benchmark 的命中卡片，按 piece score 排序。</figcaption></figure>
+          <figure class="v2-figure"><img data-src="assets/asset-library-normal.webp" alt="素材库常态界面"><figcaption>常态界面：按类型、pattern、会议、年份筛选。</figcaption></figure>
+        </div>
+        <details class="v2-details"><summary>为什么是系统而不是一个绘图 Skill</summary><div class="v2-details-body"><ul class="v2-list">
+          <li><strong>Skill 的运行方式：</strong>说明、资源、脚本交给已有 Agent，由 Agent 提供上下文、工具、文件访问与执行循环。</li>
+          <li><strong>Skill 的局限：</strong>执行是会话级的；读了什么、哪步失败、花了多少、产出哪个版本，留在会话与宿主工具里，不形成可复用的资产、版本与交付记录。</li>
+          <li><strong>研究成图需要：</strong>反复改图、跨版本回退、跨任务共用来源/版本/权限/用量、交付可核对，这些由系统承载。</li>
+          <li><strong>结论：</strong>Skill 是链中的知识包，系统负责执行、状态、验收与交付；二者场景不同，不是替代关系。</li>
+        </ul></div></details>
+      </section>
+
+      <section class="v2-section" id="case-lunograph-5">
+        <div class="v2-section-label"><span>05</span>关键决策与实现</div>
+        <h4>三个不能交给模型自由发挥的地方</h4>
+        <p>生成链路有三处一旦交给模型自由发挥，科学关系就会为画面整洁度让步。</p>
+        <details class="v2-details"><summary>决策一 · 科学理解与视觉设计分离</summary><div class="v2-details-body">
+          <p><strong>问题：</strong>单模型同时读论文、定画法、出图，科学关系易为画面整洁让步——为布局对称合并本应分开的输入，为箭头走向改掉依赖方向。</p>
+          <p style="margin-top:10px"><strong>决策：</strong>理解阶段只回答“这张图必须说清什么”（事实、关系、条件、材料、来源，逐条带出处），不做图面取舍；设计阶段才决定阅读路径、主次、画法、标签与位置。</p>
+          <p style="margin-top:10px"><strong>实现与取舍：</strong>上游要求完整下传，以“每条要求都有落点”检查兜底——设计方案每个区域、对象、关系、标签都对上一条科学或用户要求，对不上不进入下一步。</p>
+        </div></details>
+        <details class="v2-details"><summary>决策二 · 三条制作路线，参考只借视觉语言</summary><div class="v2-details-body">
+          <p><strong>问题：</strong>由模型自由总结生成请求，要求易丢失。</p>
+          <p style="margin-top:10px"><strong>决策：</strong>模型画示意不画数据；参考提供布局、画法、配色、层级，不提供数据、结论、对象身份。</p>
+          <p style="margin-top:10px"><strong>实现与取舍：</strong>生成请求按固定顺序编译（画什么、逐字标签、参考角色、保留区域、画幅），缺附件、缺标签、引用不清直接拒绝编译，不静默丢图，“要求是否真进请求”可查。</p>
+        </div></details>
+        <details class="v2-details"><summary>决策三 · 完整图稿 → 保设计可编辑 PPT</summary><div class="v2-details-body">
+          <p><strong>问题：</strong>先生成一板素材再由 PPT 补全设计，会触发重新排版——字号、间距、箭头、层级改变，出现双字、双线、错位，科学关系可能在排版优化中被改。</p>
+          <p style="margin-top:10px"><strong>决策：</strong>先有完整图稿（构图、标签、关系、边框成立），再按对象拆成原生对象 + 清晰位图。</p>
+          <p style="margin-top:10px"><strong>实现与取舍：</strong>PPT 锁住图稿比例、区域、位置、层级，只做替换不重新全局排版，替换区清理旧字旧线、区域外不乱动；复杂插图保留清晰位图但位置层级不变；改字、换图、改色、改箭头、回退后重新渲染复查。部分区域保留位图，是“能改”的必要成本。</p>
+        </div></details>
+      </section>
+
+      <section class="v2-section" id="case-lunograph-6">
+        <div class="v2-section-label"><span>06</span>评测与迭代</div>
+        <h4>分层证据验收与异常处理</h4>
+        <p>交付判定不靠单一总分，靠分层证据：内容是否成立、图稿是否成立、PPT 是否可改、运行是否留下事实。11 个方面逐项有状态、位置、出错环节，是贯穿每一步的交付核对表。其中内容与科学、图稿与视觉、交付与操作三组，对应简历中的“内容、图稿、交付三层评测标准”；最终检查、评价修复与运行三个方面，负责跨层复核、修订复查与运行记录。</p>
+        <div class="v2-table-wrap" style="margin-top:16px"><table class="v2-table"><thead><tr><th>方面</th><th>核对什么</th><th>怎么判</th><th>失败怎么办</th></tr></thead><tbody>
+          <tr><td colspan="4" style="background:#f5f6ef;color:#2f5b43;font-weight:600">内容与科学</td></tr>
+          <tr><td>内容</td><td>目的、重点、必要项齐；原文与图内补充分清；没有编数、漏关系或搬参考答案</td><td>程序核对精确值、引用、文件和来源；来源逐条回查；缺证据标缺失</td><td>回退补材料；缺证据标缺失</td></tr>
+          <tr><td>科学图像</td><td>输入、输出尽量真实；身份、时刻/视角、条件、ROI 和尺度对应；科研像素未被美化</td><td>对照原始材料身份和授权处理；看像素、ROI、尺度；不靠模型自评</td><td>回材料/身份阶段；不能用“像的”替代</td></tr>
+          <tr><td colspan="4" style="background:#f5f6ef;color:#2f5b43;font-weight:600">图稿与视觉</td></tr>
+          <tr><td>图稿</td><td>完整构图、文字、关系和边框俱全；真实材料融合；突出重点且有研究特色</td><td>先独立读图（只给图，不给答案），看能不能读懂；再对照来源核对六维：科学、可理解性、视觉、材料、制作、尺寸</td><td>归因到理解/设计/材料/生成；必须修的错误进修订</td></tr>
+          <tr><td>版式</td><td>同组框上下左右对齐，间距、尺寸、线宽统一；清楚、紧凑，不靠删内容求整齐</td><td>程序检查几何、对齐、字号；按论文实际纸面尺寸渲染再读</td><td>回版式/图稿；不靠缩字或删内容</td></tr>
+          <tr><td>箭头</td><td>优先直线，必要时短正交；端点、方向正确，无无意义弯曲、穿字和错乱</td><td>对照设计的关系端点和方向；检查交叉、穿字、多余连接</td><td>回设计/生成阶段；多余关系进检查清单</td></tr>
+          <tr><td>风格</td><td>源参考配色可选，颜色身份一致；图标和表示语言协调，详略得当</td><td>对照参考图包的借用范围；检查颜色语义、灰度、色盲可辨；不迁移参考的科学内容</td><td>回设计/参考选择；纯审美偏好只记录</td></tr>
+          <tr><td colspan="4" style="background:#f5f6ef;color:#2f5b43;font-weight:600">交付与操作</td></tr>
+          <tr><td>PPT</td><td>保留图稿比例、区域、设计；无重复文字/线条；位图清晰，原生对象与位图范围明确</td><td>程序检查对象映射；实际打开 PPT 看对象，不看“导出成功”</td><td>回 PPT 规格/工具；未恢复范围明确写</td></tr>
+          <tr><td>实际操作</td><td>真改字、换图、改色、改箭头、版本回退；核对没有误改其他科学内容</td><td>每项操作留前后版本 + 渲染；检查目标确实改变、其他科学内容未变</td><td>回工具/规格；不能把“能导出”当“能改”</td></tr>
+          <tr><td colspan="4" style="background:#f5f6ef;color:#2f5b43;font-weight:600">最终检查与运行</td></tr>
+          <tr><td>最终检查</td><td>逐层、合成、实际纸面尺寸；无乱码/伪公式、无必要页首页尾/装饰和画法冲突</td><td>逐层看 + 合成看 + 按论文物理宽度看字号和可读性</td><td>回出错环节；不用“AI 检测分”代替视觉判断</td></tr>
+          <tr><td>评价修复</td><td>问题位置、影响、出错环节、改法和复查条件明确；修后实际图更好且科学保持</td><td>每个问题带位置/影响/依据/出错环节/允许改动/复查条件；修后看新图和保护项</td><td>不在无证据时声称修复；仍失败保留原样</td></tr>
+          <tr><td>运行</td><td>权限、重复提交不出错、失败、取消、重启、中断后继续、受控下载、版本与用量正确；未知不重放</td><td>调用记录、版本记录、真实用量；未知标 unknown，不写 0；版本回退不删记录</td><td>报告失败/未知；不自动重放；不覆盖原答</td></tr>
+        </tbody></table></div>
+        <p class="v2-boundary" style="margin-top:16px"><strong>科学先过，审美只建议。</strong>视觉通过不能补偿科学错误，科学正确也不自动等于表达成立。判定分通过/待修/不确定三态：证据逐项对上为通过，违反事实、必要内容、身份、关系方向、逐字标签或材料保真为待修，证据不足判不确定、回补来源。</p>
+        <p class="v2-note" style="margin-top:16px"><strong>修订有界：</strong>修订是原因明确的新调用，单轮、一次一项，带范围、预算与停止条件（预算耗尽、状态未知、目标不支持、修后无改善即停）；保留有效阶段、正确区域与真实材料，不整图重画；修后核对实际新图与保护项，仍失败保留原样并写明未解决。</p>
+        <h5 style="margin:18px 0 8px;color:#293b2a;font-size:14px">异常处理案例 · DynTrace 方法总图（修复前后对照）</h5>
+        <div class="v2-figgrid">
+          <figure class="v2-figure"><img data-src="assets/dyntrace-real.webp" alt="DynTrace 方法总图修复前"><figcaption>修复前：科学表达、信息表达、图形语义三层问题并存。</figcaption></figure>
+          <figure class="v2-figure"><img data-src="assets/lunograph/dyntrace-fixed.webp" alt="DynTrace 方法总图修复后"><figcaption>修复后：数据流逻辑补全、装饰元素语义化、实体与时间标记跨区统一。</figcaption></figure>
+        </div>
+        <div class="v2-pairs" style="margin-top:16px">
+          <div class="v2-pair"><h5>现象 · 科学表达</h5><p>WAFT 运动分析（背景光流 → 残余运动 → 对象候选/点种子）、DA3 到几何重建、DTV 世界轨迹 → 投影 → 掩码箭头的数据流逻辑不清，读者易误解算法。</p></div>
+          <div class="v2-pair"><h5>现象 · 信息表达</h5><p>装饰性重复元素不传递方法信息，如重复的相机图标；应改为有语义的 Camera Behavior（Stable / Translate / Zoom）。</p></div>
+          <div class="v2-pair"><h5>现象 · 图形语义</h5><p>实体 ID、颜色、时间标记跨区不一致：obj1 在中部示例与 DTG 关系图代表不同对象；Stage 1/2 时间序列与对象外观不统一。</p></div>
+        </div>
+        <div class="v2-pairs" style="margin-top:16px">
+          <div class="v2-pair"><h5>定位</h5><p>科学表达归设计/材料阶段（关系与必要内容），信息表达归检查末检（删无意义装饰），图形语义归设计/检查（跨区身份对应、颜色身份）；先查附件与约束是否真进请求，设计正确而图面未表达时只确认输入-输出不一致。</p></div>
+          <div class="v2-pair"><h5>处理</h5><ul class="v2-list">
+            <li>统一实体 ID/颜色/时间标记（t₁…t_k + 省略号）。</li>
+            <li>补几何与运动的数学逻辑。</li>
+            <li>三种几何动态证据（对象轨迹/相机行为/关系演化）并列成结构。</li>
+            <li>问题送回出错阶段的通用逻辑，修后复查得到修复后图。</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="v2-section v2-review" id="case-lunograph-7">
+        <div class="v2-section-label"><span>07</span>最终成果</div>
+        <h4>业务价值 · 创新点 · 个人贡献</h4>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>业务价值</h5><p>科研插图是读者理解研究的第一入口，但作者稀缺的是把研究含义翻译成专业视觉表达的时间，图改不动就要在投稿前重做。LunoGraph 把内容理解、视觉设计、可编辑交付与质量检查做成一条可控链路，让科研图既正确专业又能继续修改，降低返工成本、改善投稿体验。</p></div>
+          <div class="v2-pair"><h5>已实现</h5><ul class="v2-list">
+            <li>研究成图按七类用途交付。</li>
+            <li>完整图稿可转保留设计的可编辑 PPT（改字、换图、改色、改箭头、回退）。</li>
+            <li>一次请求留下阶段、调用、决策、失败点与用量记录，可回查。</li>
+          </ul></div>
+          <div class="v2-pair"><h5>创新点</h5><ul class="v2-list">
+            <li>视觉决策先于视觉生成：先理解内容核心与视觉目标、规划视觉故事，再决定画法，而非从 prompt 直接出图。</li>
+            <li>混合可编辑机制：按元素用途选择原生对象、可编辑图标、图表或高清图片，不追求全矢量化，兼顾可编辑与视觉质量。</li>
+            <li>内容与表达解耦：科学内容、布局、配色、图标分离，参考只借视觉语言，保内容改排版、保布局换风格不污染数据。</li>
+            <li>生成—检查—修正闭环：分层证据验收 + 自动审查修正，科学先过、审美只建议，交付可核对、可回退。</li>
+          </ul></div>
+          <div class="v2-pair"><h5>个人贡献</h5><ul class="v2-list">
+            <li>研究成图生成链路的设计与落地——链路设计、输入组织、功能实现、验收口径与失败定位，把“理解 → 设计 → 材料 → 生成 → 检查 → 交付”做成可核对、可回退的闭环。</li>
+            <li>建设素材库，设计参考库混合检索方案，支撑参考引导构图。</li>
+          </ul></div>
+        </div>
+        <div class="v2-actions" style="margin-top:16px"><button class="case-gallery-btn v2-primary" data-project="lunograph">看产品界面与图集 ↗</button></div>
+        <p class="v2-lesson">验收不是最后一眼，是产品设计的一部分。</p>
+      </section>
+
+      <section class="v2-section" id="case-lunograph-8">
+        <div class="v2-section-label"><span>08</span>展望</div>
+        <h4>未来展望</h4>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>审美校准</h5><p>审美判断需人工偏好校准，固定规则加权分不等于审美能力。</p></div>
+          <div class="v2-pair"><h5>持续验证</h5><p>以真实论文案例持续验证生成链路的科学保持与可编辑性。</p></div>
+          <div class="v2-pair"><h5>素材引导</h5><p>优化素材库的视觉参考引导。</p></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</article>
+<article class="v2-prd" data-case="facet">
+  <header class="v2-hero">
+    <div class="v2-topline"><span class="v2-status">VIDEO CONTENT WORKBENCH · 2026</span><span>内容工作台</span></div>
+    <p class="v2-summary">聊天式视频内容工作台：输入视频链接和你的想法，产出不同风格/平台的写作物</p>
+    <p class="v2-stance">用户想怎么写，就交付什么形态；复用与可复盘服务于这一次交付。</p>
+    <dl class="v2-facts">
+      <div><dt>服务谁</dt><dd>有视频素材、需要深度总结/不同平台文案等内容型写作的人。</dd></div>
+      <div><dt>我的工作</dt><dd>个人项目，独立负责——内容编译、写作编排、确定性排版与运行记录。</dd></div>
+    </dl>
+    <div class="v2-actions"><button class="case-gallery-btn v2-primary" data-project="facet">看图集 ↗</button><a href="https://github.com/JinglVan714/facet-studio" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+  </header>
+  <div class="v2-layout">
+    <nav class="v2-nav" aria-label="项目详情目录">
+      <div class="v2-nav-label">CASE STUDY · 8 SECTIONS</div>
+      <a href="#case-facet-1" class="active" aria-current="location"><span>01</span>项目概览</a>
+      <a href="#case-facet-2"><span>02</span>问题与机会</a>
+      <a href="#case-facet-3"><span>03</span>产品设计</a>
+      <a href="#case-facet-4"><span>04</span>系统架构</a>
+      <a href="#case-facet-5"><span>05</span>关键决策与实现</a>
+      <a href="#case-facet-6"><span>06</span>评测与迭代</a>
+      <a href="#case-facet-7"><span>07</span>最终成果</a>
+      <a href="#case-facet-8"><span>08</span>复盘与展望</a>
+    </nav>
+    <div class="v2-main">
+
+      <section class="v2-section" id="case-facet-1">
+        <div class="v2-section-label"><span>01</span>项目概览</div>
+        <h4>一条视频，多种写作物</h4>
+        <p>Facet Studio 是聊天式视频内容工作台，把一条视频编译成可复用内容资产，再按社媒平台（小红书、公众号等）与文体风格输出图文写作物，可按需扩展。</p>
+        <div class="v2-pairs" style="margin-top:16px">
+          <div class="v2-pair"><h5>项目类型</h5><p>AI 产品 / 多模态内容 Agent</p></div>
+          <div class="v2-pair"><h5>我的角色</h5><p>个人项目，独立负责——内容编译、写作编排、确定性排版与运行记录。</p></div>
+          <div class="v2-pair"><h5>当前状态</h5><p>能总结访谈/教程/会议等视频，按深度总结/课程讲义等文体产出图文写作物，适配公众号/小红书等平台风格。</p></div>
+        </div>
+      </section>
+
+      <section class="v2-section" id="case-facet-2">
+        <div class="v2-section-label"><span>02</span>问题与机会</div>
+        <h4>为什么值得做</h4>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>真实痛点</h5><p>访谈、教程、产品演示、会议等内容型视频本身有信息，但要产出想要的写作深度/文风/平台风格的写作物，需反复看视频、构思、排版。</p></div>
+          <div class="v2-pair"><h5>现有方案不足</h5><p>视频总结 Skill 缺乏可观测、确定性与可复用资产：一次会话产出一篇稿，换平台/文体重跑，过程与消耗留在会话里。Facet 弥补这些不足，并留有类 RSI 的扩展位——开发者可扩充内容包（平台/风格/文体）、调整生成策略，使用者可看决策过程、据此调整 Prompt 引导下一轮生成。</p></div>
+          <div class="v2-pair"><h5>AI 机会</h5><p>AI 先把视频转成可用材料（拉取总结、优化 ASR、对齐画面与语音时序），组织成可复用内容稿；写作按文体与平台要求组织内容，过程可见写作决策与运行消耗。</p></div>
+          <div class="v2-pair"><h5>产品边界</h5><ul class="v2-list">
+            <li>一次请求一种形态，多形态是多次请求。</li>
+            <li>只用视频里有的材料，材料不够说明覆盖范围，用户可开启联网调研优化，不硬编、不以其他视频补齐。</li>
+            <li>写作评测不打包成分数，交付由作者确认。</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="v2-section" id="case-facet-3">
+        <div class="v2-section-label"><span>03</span>产品设计</div>
+        <h4>聊天里一张运行卡，预览、修改、验收</h4>
+        <p>从视频链接到可发布的图文写作物，运行进度实时可见，交付前由作者确认。</p>
+        <div class="v2-pairs" style="margin-top:16px">
+          <div class="v2-pair"><h5>入口</h5><p>prompt 输入视频链接/地址 + 写作要求（如形态、用途、语气等）。</p></div>
+          <div class="v2-pair"><h5>等待</h5><p>SSE 实时观察当前阶段、计划、视觉审计、字数/卡片/关键帧、交付状态。</p></div>
+          <div class="v2-pair"><h5>结果</h5><p>拿到对应文体与平台风格的图文写作物（如深度总结/课程讲义，落到公众号/小红书），可修改、重新生成、导出。</p></div>
+          <div class="v2-pair"><h5>验收</h5><p>作者确认后发布；旧版本保留。</p></div>
+        </div>
+        <h5 style="margin:18px 0 8px;color:#293b2a;font-size:14px">内容包：扩展文体与平台</h5>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>文体</h5><p>深度总结、长文、短视频脚本、种草文案……</p></div>
+          <div class="v2-pair"><h5>平台</h5><p>公众号、小红书、X、知乎……</p></div>
+          <div class="v2-pair"><h5>样例</h5><p>几篇同风格的好稿，给写作者参考。</p></div>
+          <div class="v2-pair"><h5>边界</h5><p>必须包含/避免、长度、人称、语气。</p></div>
+        </div>
+        <p class="v2-note">文体和平台是两个维度：同一份内容稿，可以写成深度总结或长文，再落到公众号或小红书；扩充内容包即可覆盖更多写作物。</p>
+        <div class="v2-figgrid">
+          <figure class="v2-figure"><img data-src="assets/facet-run-live.webp" alt="Facet 聊天与运行卡"><figcaption>聊天里一张运行卡：阶段、计划、视觉审计、字数/卡片/关键帧、交付状态。</figcaption></figure>
+          <figure class="v2-figure"><img data-src="assets/facet-preview.webp" alt="Facet 成品预览"><figcaption>写作物默认是排版后的预览：阅读页 / 公众号 / 小红书卡片 / PDF。</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="v2-section" id="case-facet-4">
+        <div class="v2-section-label"><span>04</span>系统架构</div>
+        <h4>多模态编译链路 + LangGraph 六阶段编排</h4>
+        <p><strong>多模态编译链路：</strong>视频 → ASR/OCR + VLM → 带时间码段落/证据 → 去视频元信息的连续内容稿（+ 配图）。</p>
+        <p class="v2-note"><strong>LangGraph 六阶段：</strong>Intake → Plan → Approval → Write → Typeset → Review。</p>
+        <div class="v2-pairs" style="margin-top:16px">
+          <div class="v2-pair"><h5>Planner</h5><p>定形态、角度、Brief（写什么、给谁、什么角度、用什么图）。</p></div>
+          <div class="v2-pair"><h5>Writer</h5><p>一个写作物一次成稿正文；不设写后复审改稿循环。</p></div>
+          <div class="v2-pair"><h5>确定性工具</h5><p>配图与排版交确定性工具，模型只负责内容结构。</p></div>
+        </div>
+        <p class="v2-note"><strong>Runtime Harness：</strong>每次请求独立成 run 并全程留 trace；SSE 实时看运行进度与决策（阶段/计划/字数/视觉审计）；运行看板整体看 stages 时间线、模型/工具调用、tokens/耗时/失败点，均可回查。</p>
+        <figure class="v2-figure" style="margin-top:16px"><img data-src="assets-crops/facet-trace-notop.webp" alt="Facet 运行数据"><figcaption>运行数据：用量统计、Trace 树与视觉审计（顶端免责声明略）；阶段、调用、决策、token、耗时可下钻。</figcaption></figure>
+      </section>
+
+      <section class="v2-section" id="case-facet-5">
+        <div class="v2-section-label"><span>05</span>关键决策与实现</div>
+        <h4>三个决定：内容只整理一次，稿只写一次，排版不交给模型</h4>
+        <details class="v2-details"><summary>决策一 · 内容只整理一次</summary><div class="v2-details-body">
+          <p>视频先整理成一份内容稿 + 配图；写作者只读这份稿，不知道来源。写作者需要的是“这件事的完整内容”，不是一棵拆到原子级的逻辑关系树。</p>
+          <p style="margin-top:10px"><strong>Prompt 结构：</strong>Writer 以核心方法 + 平台/文体 + 样例为 System Prompt，Brief + 内容稿为 User Prompt；正文不出现“视频里说/本视频”这类工作痕迹，来源只在需要时自然出现。</p>
+          <p style="margin-top:10px"><strong>代价：</strong>内容稿可能丢细节；写作者不核验来源；需要事后做引语/数字检查。</p>
+        </div></details>
+        <details class="v2-details"><summary>决策二 · 稿只写一次</summary><div class="v2-details-body">
+          <p>规划器只决定“写什么、给谁、什么角度、用什么图”；每个写作物一个写作者，一次写完。不做“写作者写完 → 审稿 Agent 再改”的循环；修改 = 新请求 + 新写作者，旧版本保留。</p>
+          <p style="margin-top:10px">避免“第二作者”改稿与上下文漂移，文风一致、失败有界；计划可在写作前确认，交付前再次确认。</p>
+          <p style="margin-top:10px"><strong>代价：</strong>没有自动改稿；计划质量决定上限；部分问题须由作者在交付前判断。</p>
+        </div></details>
+        <details class="v2-details"><summary>决策三 · 排版不交给模型</summary><div class="v2-details-body">
+          <p>模型只输出 Markdown/结构；HTML、公众号长栏、小红书卡片、PDF 等由本地确定性工具生成。</p>
+          <p style="margin-top:10px"><strong>插图筛选：</strong>仅选用不可替代、画面整洁、权属清晰、高信息价值、与段落严格对应的帧；无合格素材时，以表格、SVG、文字承担表达，不强行填入关键帧。</p>
+          <p style="margin-top:10px"><strong>代价：</strong>视觉丰富度受限；视觉审计需投入时间。</p>
+        </div></details>
+        <p class="v2-note">写作上下文 tokens：同一批样本，写作时读内容稿 vs 读旧关系树。</p>
+        <div class="v2-table-wrap"><table class="v2-table"><thead><tr><th>口径</th><th>三个样本的写作 tokens</th><th>说明</th></tr></thead><tbody>
+          <tr><td>旧链路</td><td>58.2k / 44.6k / 85.4k</td><td>基线</td></tr>
+          <tr><td>内容稿进上下文</td><td>10.8k / 10.4k / 13.9k</td><td>内容稿代替关系树进上下文</td></tr>
+          <tr><td>复测</td><td>13.0k / 7.5k / 21.6k</td><td>对旧链路平均 −77.6%</td></tr>
+        </tbody></table></div>
+        <details class="v2-details"><summary>为什么不只是做一个视频总结 Skill</summary><div class="v2-details-body">
+          <p>视频总结回答的是“这个视频讲了什么”；Facet 回答的是“这条视频能变成什么”。Facet 不是把视频压缩成一段文字，而是让视频内容变得可理解、可检索、可复用。</p>
+          <p style="margin-top:10px">视频只编译一次，得到一份带关键帧的内容稿；再按不同文体、平台写成可交付的写作物。Summary 是一个结果，Content Production 才是一条完整的工作流。视频 → 内容表示 → 多形态内容。</p>
+          <p style="margin-top:10px">Skill 可以很复杂，也能做好视频理解；差别在“写完以后”：一次会话产出一篇稿件，换平台/文体需重跑，读取、修改、失败点与消耗通常留在会话里，不形成可复用的内容资产与可回看的运行记录。Facet 将该链路做成系统：内容稿是中间层，写作、排版、验收、记录各司其职。</p>
+        </div></details>
+      </section>
+
+      <section class="v2-section" id="case-facet-6">
+        <div class="v2-section-label"><span>06</span>评测与迭代</div>
+        <h4>写作质量难用一个分数说清，把能核对的事实留下来</h4>
+        <p>不把写作质量包装成单一分数，而是留存可核对的事实，最终判断交由作者；一次运行的读取、调用与失败点均可回看。</p>
+        <h5 style="margin:18px 0 8px;color:#293b2a;font-size:14px">内容评测方法</h5>
+        <div class="v2-table-wrap"><table class="v2-table"><thead><tr><th>维度</th><th>看什么</th><th>现在怎么落地</th></tr></thead><tbody>
+          <tr><td>视频理解</td><td>关键信息、观点、案例是否准确；有没有幻觉、事实错误或遗漏</td><td>抽样核验 + 引语/数字回查</td></tr>
+          <tr><td>内容组织</td><td>主题、结构、逻辑、冗余；有没有无意义扩写</td><td>编辑审读，不打分</td></tr>
+          <tr><td>内容适配</td><td>同一条视频换文体/平台，是否真的调整表达，而不只是换标题和语气</td><td>同一条视频连续要多种形态，对比</td></tr>
+          <tr><td>成品交付</td><td>能否直接阅读/使用；排版、图片、引用是否合理；还需多少人工二次编辑</td><td>交付确认 + 记录修改量</td></tr>
+          <tr><td>效率与稳定性</td><td>耗时、tokens、失败/恢复、能否追溯来源和过程</td><td>运行记录</td></tr>
+        </tbody></table></div>
+        <p class="v2-note"><strong>端到端案例：</strong>28 分钟视频产出 3031 字长文，单次运行总消耗 52815 文本 tokens；阶段、调用、决策、失败点、用量全程可回查。</p>
+        <div class="v2-pairs" style="margin-top:16px">
+          <div class="v2-pair"><h5>检查产物</h5><p>阅读页、公众号、卡片、PDF 是否生成、能否打开、是否符合对应形态；有没有缺段、缺图、排版错位。</p></div>
+          <div class="v2-pair"><h5>检查过程</h5><p>阶段、顺序、交付确认、失败点、用量是否留下记录；失败是否原样保留，修改是否覆盖旧记录。</p></div>
+          <div class="v2-pair"><h5>检查引语与数字</h5><p>正文里的引语、数字、例子能不能回到内容稿核对；材料不足时有没有说明范围。</p></div>
+          <div class="v2-pair"><h5>检查交付门</h5><p>未确认的写作物是否被拦在发布门外。</p></div>
+        </div>
+        <h5 style="margin:18px 0 8px;color:#293b2a;font-size:14px">兜底</h5>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>材料不足</h5><p>展示当前材料范围；补文本或缩小写作范围；不硬编、不以其他视频补齐。</p></div>
+          <div class="v2-pair"><h5>关键帧不合格</h5><p>关键帧面临肖像权、信息价值不全、内容密度低等问题，无合格素材时以生成 SVG 图表承担表达，不强行填入截图。</p></div>
+          <div class="v2-pair"><h5>生成失败/未知</h5><p>失败原样保留；未知调用不自动重放；修好后也不覆盖原记录。</p></div>
+          <div class="v2-pair"><h5>未确认</h5><p>标记草稿，不自动对外；交付由作者决定，而非分数。</p></div>
+        </div>
+        <p class="v2-note">最值得记录的是交付前编辑修改成本：成品距可发布所需的修改量，较抽象写作分更具实际意义。编造引文、数字不符、未确认即对外，任一项出现均需修复后复测；作者确认是发布门。</p>
+      </section>
+
+      <section class="v2-section v2-review" id="case-facet-7">
+        <div class="v2-section-label"><span>07</span>最终成果</div>
+        <h4>业务价值 · 创新点</h4>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>业务价值</h5><p>内容型视频有信息，但产出合用的写作物要反复过视频、构思、排版。Facet 把视频编译成可复用内容稿，按用户想要的文体与平台一次交付，换形态直接复用、不重走全流程，降低内容生产成本。</p></div>
+          <div class="v2-pair"><h5>已实现</h5><p>能处理小红书/公众号平台风格，深度总结/课程讲义文体。</p></div>
+          <div class="v2-pair"><h5>创新点</h5><ul class="v2-list">
+            <li>内容稿中间层：视频编译一次、多形态复用，区别于一次性视频总结。</li>
+            <li>确定性排版 + 稿只写一次：模型只管内容结构，排版交确定性工具，无第二作者循环、失败有界。</li>
+            <li>运行时可观测：全程 trace + SSE，运行进度与决策可见。</li>
+            <li>可扩展内容包：平台/文体/样例预置，开发者可扩充、使用者可据决策调 Prompt。</li>
+          </ul></div>
+        </div>
+        <div class="v2-actions" style="margin-top:16px"><button class="case-gallery-btn v2-primary" data-project="facet">看产品界面与图集 ↗</button></div>
+      </section>
+
+      <section class="v2-section" id="case-facet-8">
+        <div class="v2-section-label"><span>08</span>复盘与展望</div>
+        <h4>当前限制与下一步</h4>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>当前限制</h5><ul class="v2-list">
+            <li>内容稿可能丢细节，视频本身质量、认知/表述存在局限，来源核验/内容补充优化的边界难以界定。</li>
+            <li>没有自动改稿，计划质量决定上限。</li>
+            <li>视觉丰富度受确定性排版限制。</li>
+            <li>写作质量难用单一分数衡量。</li>
+          </ul></div>
+          <div class="v2-pair"><h5>下一步</h5><ul class="v2-list">
+            <li>扩充内容包覆盖更多文体/平台。</li>
+            <li>引入受限自动改稿：另设宏观 Agent 链路分析诉求/目标、观察写作 trace 及对应产物，配合适当模型补充，进行类 RSI 优化。</li>
+          </ul></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</article>
+<article class="v2-prd" data-case="ccfa">
+  <header class="v2-hero">
+    <div class="v2-topline"><span class="v2-status">OPEN-SOURCE RESEARCH SKILLS · 2026</span><span>CCF-A 论文工作流</span></div>
+    <p class="v2-summary">面向 CCF-A 论文工作流的开源 Skill 家族：18 个分工明确的 skill，覆盖选题、文献、实验、写作、绘图、评审、回复与投稿；交接时保留研究问题、证据和结论。</p>
+    <p class="v2-stance">论文不是等待逐项填充的文档，而是一条需要在反复修改中保持连贯的研究故事线。</p>
+    <dl class="v2-facts">
+      <div><dt>项目</dt><dd>CCFA-Skills（开源，仓库 4.3k+ stars）</dd></div>
+    </dl>
+    <div class="ccfa-chips"><span>18 skills</span><span>4.3k+ stars</span><span>科研绘图</span></div>
+    <div class="v2-actions"><button class="case-gallery-btn v2-primary" data-project="ccfa">看图集 ↗</button><a href="https://github.com/mikubaka88/CCFA-Skills" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+  </header>
+  <div class="v2-layout">
+    <nav class="v2-nav" aria-label="项目详情目录">
+      <div class="v2-nav-label">CASE STUDY · 7 SECTIONS</div>
+      <a href="#ccfa-1" class="active" aria-current="location"><span>01</span>项目概览</a>
+      <a href="#ccfa-2"><span>02</span>问题与机会</a>
+      <a href="#ccfa-3"><span>03</span>产品设计</a>
+      <a href="#ccfa-4"><span>04</span>系统架构</a>
+      <a href="#ccfa-5"><span>05</span>关键决策与实现</a>
+      <a href="#ccfa-6"><span>06</span>评测与迭代</a>
+      <a href="#ccfa-7"><span>07</span>最终成果</a>
+    </nav>
+    <div class="v2-main">
+
+      <section class="v2-section" id="ccfa-1">
+        <div class="v2-section-label"><span>01</span>项目概览</div>
+        <h4>论文是一条研究故事线，18 个 skill 分工接力</h4>
+        <p>CCFA-Skills 是面向 CCF-A 论文工作流的开源 Skill 家族，18 个分工明确的 skill 覆盖选题、文献、实验、写作、绘图、评审、回复与投稿，把从 idea 到投稿的论文工作串成一条连贯的研究故事线；绘图模块是其中一个独立 skill。</p>
+        <div class="v2-pairs" style="margin-top:16px">
+          <div class="v2-pair"><h5>项目类型</h5><p>开源 Skill 家族 / Agent 能力封装</p></div>
+          <div class="v2-pair"><h5>我的角色</h5><p>co-author，参与优化绘图模块生图链路；整理绘图素材。</p></div>
+          <div class="v2-pair"><h5>当前状态</h5><p>绘图模块支持数据图、方法图、已有图修改三类任务；家族可在 Codex / Claude Code / Cursor / Gemini CLI 安装，按任务调用。</p></div>
+        </div>
+      </section>
+
+      <section class="v2-section" id="ccfa-2">
+        <div class="v2-section-label"><span>02</span>问题与机会</div>
+        <h4>为什么需要 Skill 家族</h4>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>用户与场景</h5><p>CCF-A 论文作者与课题组，论文需在反复修改中保持研究问题、证据与结论连贯。</p></div>
+          <div class="v2-pair"><h5>真实痛点</h5><p>论文推进的困难彼此相连——检索要忠于来源、实验要遵循协议、写作要围绕论证、评审要保持独立判断，一个长 prompt 很难同时做好；文献事实、实验数字与正文结论在反复修改中逐渐脱节。绘图侧，数据图、方法图与已有图修改的输入、画法、交付约束各不相同；常见做法为画面完整编造模块、为对齐删内容，把“导出成功”当“能改”。</p></div>
+          <div class="v2-pair"><h5>AI 机会</h5><p>把绘图能力抽象为可复用 Skill，按任务调用对应专业能力，统一前置仍执行；交接复用已生效规则，保留研究问题、证据与结论。</p></div>
+          <div class="v2-pair"><h5>产品边界</h5><p>缺失事实保持缺失，不为画面完整编造；参考只借视觉语言，不借数据、结论与对象身份；交付说明实际可编辑程度。</p></div>
+        </div>
+      </section>
+
+      <section class="v2-section" id="ccfa-3">
+        <div class="v2-section-label"><span>03</span>产品设计</div>
+        <h4>18 个 skill 按任务调用，绘图独立成 skill</h4>
+        <p>18 个 skill 按任务调用，不要求从头走到尾；每个产物有一位负责整合与交付的主责 skill，其他 skill 按依赖参与。绘图单独成一个 skill：数据图、方法图与已有图修改的输入、画法和交付约束各不相同。</p>
+        <p class="v2-note">论文推进的六个环节；任务按需调用，不必每次走完整条流程。</p>
+        <div class="ccfa-stage-map">
+          <div class="ccfa-stage">选题<br>判断 / 发展</div>
+          <div class="ccfa-stage">文献<br>检索 / 追踪</div>
+          <div class="ccfa-stage">实验<br>设计 / 工程</div>
+          <div class="ccfa-stage">写作<br>起草 / 润色</div>
+          <div class="ccfa-stage hl">绘图<br>数据 / 方法 / 修改</div>
+          <div class="ccfa-stage">评审 / 投稿<br>评审 / 回复 / 检查</div>
+        </div>
+      </section>
+
+      <section class="v2-section" id="ccfa-4">
+        <div class="v2-section-label"><span>04</span>系统架构</div>
+        <h4>家族四组分工，绘图模块两条工具路线</h4>
+        <figure class="ccfa-figure wide" style="margin-top:16px"><img data-src="assets/ccfa/ccfa-skills-architecture.zh-CN.svg" alt="CCFA-Skills 家族架构"><figcaption>家族按四组分工：研究方向、证据构建、论文叙事、科研交付；统一前置后进入具体 skill。</figcaption></figure>
+        <div class="v2-pairs" style="margin-top:16px">
+          <div class="v2-pair"><h5>方法图 → 图像模型</h5><p>方法图、架构图、流程图：让模型完成整张构图，保留紧凑、对齐、清楚连线和高信息量；不先搭矢量骨架，也不把成图重建为 SVG 或 PPT 形状。</p></div>
+          <div class="v2-pair"><h5>数据图 → Python + 模板</h5><p>选中模板后沿用它的 JSON 和 Python 绘制代码；换真实数据时保留布局、字号、配色、图层和统计定义。选图按要表达的关系路由，模板库覆盖常见分析场景。</p></div>
+        </div>
+        <p class="v2-note">方法图交给图像模型，数据图交给 Python + 模板；两条路径分开，各自解决自己的问题。</p>
+      </section>
+
+      <section class="v2-section" id="ccfa-5">
+        <div class="v2-section-label"><span>05</span>关键决策与实现</div>
+        <h4>三类任务分流、提示词三阶段、好图四条件</h4>
+        <p>以下决策围绕绘图模块的能力封装，co-author 参与优化。</p>
+        <details class="v2-details"><summary>决策一 · 三类任务分流：数据图 / 方法图 / 已有图修改</summary><div class="v2-details-body">
+          <p><strong>问题：</strong>三类任务混用一套画法，输入与交付约束错配。</p>
+          <div class="v2-table-wrap" style="margin-top:10px"><table class="v2-table"><thead><tr><th>任务</th><th>输入与画法</th><th>交付</th></tr></thead><tbody>
+            <tr><td>数据图（数值 / 消融 / 统计）</td><td>真实数据 + 选定模板的 JSON/Python；换数据不换布局、字号、配色和统计定义</td><td>可复现的图 + Python/JSON 源；PNG 默认，PDF/SVG 按需</td></tr>
+            <tr><td>方法图（方法 / 架构 / 流程）</td><td>论文方法、图注和参考图；三阶段：整理提示词 → 整图初稿 → 同提示词微调</td><td>PNG；放进 PPTX/PDF 仍是位图，说明实际可编辑程度</td></tr>
+            <tr><td>已有图修改</td><td>当前图或原始源；只改请求区域及其连接，不重跑三阶段</td><td>修改后的图或源文件，说明可改范围</td></tr>
+          </tbody></table></div>
+        </div></details>
+        <details class="v2-details"><summary>决策二 · 先定“画什么”再写提示词，三阶段成图</summary><div class="v2-details-body">
+          <p><strong>问题：</strong>提示词沦为图的美化描述，科学关系丢失。</p>
+          <p style="margin-top:10px"><strong>决策：</strong>生成前先读方法、图注、数据，明确读者看完要学到什么；区分必要对象与真实关系、解释性因果与实际计算；参考图按角色使用，外观参考不提供新科学事实。</p>
+          <div class="v2-pairs" style="margin-top:10px">
+            <div class="v2-pair"><h5>读者要学到什么</h5><p>图在这篇论文里承担什么角色：讲方法主线、对比结果，还是补充细节；它决定读法、主次和信息密度。</p></div>
+            <div class="v2-pair"><h5>必要对象与真实关系</h5><p>输入、输出、模块、连接和方向必须来自论文；缺失的部分明确问，不替论文补。</p></div>
+            <div class="v2-pair"><h5>解释性因果，还是实际计算</h5><p>“为什么这样设计”和“实际怎么算”是两回事；图可以把机制讲清楚，但不能把没有直接观测到的量画成输入。</p></div>
+            <div class="v2-pair"><h5>参考图的角色</h5><p>参考图按角色使用：科学内容、构图、对象外观、字体或配色；外观参考不提供新的科学事实，也不搬用无关的标签、结论或图像。</p></div>
+          </div>
+          <ol class="v2-flow" style="grid-template-columns:1fr;margin-top:10px">
+            <li><span class="v2-actor">第一步</span><strong>整理提示词</strong><p>内容、参考图角色、视觉与交付要求；保留科学对象、关系、标签、公式和重要连接。</p></li>
+            <li><span class="v2-actor">第二步</span><strong>生成整张初稿</strong><p>带提示词、参考图和文章材料，让图像模型完成整张构图；不先搭矢量骨架。</p></li>
+            <li><span class="v2-actor">第三步</span><strong>微调成稿</strong><p>只修实际缺陷，保留已接受的布局、对象、标签和拓扑；成稿是交付的 PNG。</p></li>
+          </ol>
+        </div></details>
+        <figure class="ccfa-figure wide" style="margin-top:16px"><img data-src="assets/ccfa/ccfa-skills-artifacts.zh-CN.svg" alt="方法图三阶段"><figcaption>方法图三阶段：整理提示词 → 整图生成 → 同提示词微调；交付 PNG。</figcaption></figure>
+        <details class="v2-details"><summary>决策三 · 好图四条件：内容 / 阅读 / 修改 / 交付</summary><div class="v2-details-body">
+          <p><strong>问题：</strong>“好图”停留在好看，落不到可检查。</p>
+          <div class="v2-pairs" style="margin-top:10px">
+            <div class="v2-pair"><h5>内容成立</h5><p>数值、关系、对象、标签、公式与论文和数据一致；缺失的事实保持缺失，不为了画面完整编一个模块。</p></div>
+            <div class="v2-pair"><h5>阅读成立</h5><p>按论文最终栏宽和字号检查：读者能顺着图读懂论证，主次清楚，连线不绕，颜色服务于阅读；不靠删内容换整齐。</p></div>
+            <div class="v2-pair"><h5>修改有路径</h5><p>数据图保留模板的 JSON/Python 与真实数据；方法图保留提示词和成图，可同提示词微调或局部修改；已有图保留当前图或原始源。</p></div>
+            <div class="v2-pair"><h5>交付可落地</h5><p>按目标期刊模板和最终尺寸交付，并说清实际可编辑程度；各任务的具体交付格式见决策一任务表。</p></div>
+          </div>
+        </div></details>
+      </section>
+
+      <section class="v2-section" id="ccfa-6">
+        <div class="v2-section-label"><span>06</span>评测与迭代</div>
+        <h4>按最终纸面尺寸验收，失败可定位可退</h4>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>内容核对</h5><p>把图里的数值、关系、对象、标签和公式逐项对回论文与数据；对不上就回到材料或提示词，不靠改图掩盖。</p></div>
+          <div class="v2-pair"><h5>版面检查</h5><p>按论文最终栏宽和字号看对齐、间距、连线、遮挡和颜色；缩到最终尺寸仍可读，才算通过。</p></div>
+          <div class="v2-pair"><h5>交付检查</h5><p>交付时说清哪些能改、哪些是位图、改完怎么复查；不把“导出成功”当“能改”。</p></div>
+          <div class="v2-pair"><h5>模板保真</h5><p>数据图对照原模板的布局、字号、配色、图层和统计定义；不重新跑 demo、不换一个相似基础图。</p></div>
+        </div>
+        <p class="v2-note">怎么验：用仓库里的绘图示例和脚本回归；发现问题时回到材料、提示词或局部修改。</p>
+        <div class="v2-pairs" style="margin-top:16px">
+          <div class="v2-pair"><h5>缺材料</h5><p>缺失的材料明确写出来；能补的先补，补不上就保留缺口。</p></div>
+          <div class="v2-pair"><h5>生成失败</h5><p>失败生成不覆盖可用结果；先判断是材料、提示词或参考图还是局部缺陷，再决定修哪一层，不盲目重试生成。</p></div>
+          <div class="v2-pair"><h5>图不合格</h5><p>先定位问题：内容不对回到材料，关系不对回到提示词或参考图，局部缺陷只修局部；不以重新生成代替问题定位。</p></div>
+        </div>
+        <p class="v2-note">兜底的顺序：先补材料，再修提示词或参考图，最后只修局部；已有图能改就不重画。</p>
+      </section>
+
+      <section class="v2-section v2-review" id="ccfa-7">
+        <div class="v2-section-label"><span>07</span>最终成果</div>
+        <h4>业务价值 · 创新点 · 个人贡献</h4>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>业务价值</h5><p>论文推进中检索、实验、写作、评审的困难彼此相连，文献事实、实验数字与正文结论在反复修改中容易脱节，一个长 prompt 难以兼顾。CCFA-Skills 让论文工作按任务分工接力、交接保住研究问题与证据，使研究故事线在反复修改中保持连贯，减少脱节与返工。</p></div>
+          <div class="v2-pair"><h5>已实现</h5><ul class="v2-list">
+            <li>18 skill 可在 Codex / Claude Code / Cursor / Gemini CLI 安装，按任务调用。</li>
+            <li>交接保留研究问题/证据/结论。</li>
+            <li>绘图模块处理三类任务，交付说明可编辑程度。</li>
+          </ul></div>
+          <div class="v2-pair"><h5>创新点</h5><ul class="v2-list">
+            <li>以 Skill 家族替代单一长 prompt：18 个专业 skill 按任务调用、主责路由整合产物，各司其职。</li>
+            <li>上下文交接机制：交接保留研究问题、证据与结论，复用已生效规则，跨任务不丢上下文。</li>
+            <li>绘图能力工具化：三类任务分流 + 提示词三阶段，科研图可核对、可继续改。</li>
+          </ul></div>
+          <div class="v2-pair"><h5>个人贡献 · 生图 Skill</h5><p>拆解评测同类科研绘图 Skill 与生图技术，围绕科学内容组织、视觉设计输入、PPT 可编辑交付等方向提出改进项，纳入生图 Skill 的参考引导构图与可编辑交付设计。</p></div>
+          <div class="v2-pair"><h5>个人贡献 · 绘图素材</h5><ul class="v2-list">
+            <li>沉淀 4 套配色方案、1000+ SVG 图标与变体。</li>
+            <li>参与视觉引导标注，交付 14 种不同研究方向 / 6 类图型的精选视觉素材包。</li>
+            <li>LunoGraph 交付的素材库也可兼容 CCFA-Skills。</li>
+          </ul></div>
+        </div>
+        <div class="v2-actions" style="margin-top:16px"><button class="case-gallery-btn v2-primary" data-project="ccfa">看家族图与绘图示例 ↗</button></div>
+        <p class="v2-lesson">论文不是逐项填充的文档，而是反复修改中保持连贯的研究故事线。</p>
+      </section>
+
+    </div>
+  </div>
+</article>
+<article class="v2-prd" data-case="tencent">
+  <header class="v2-hero">
+    <div class="v2-topline"><span class="v2-status">RESEARCH PROJECT · 2026</span><span>腾讯 IEG · AI Research</span></div>
+    <p class="v2-summary">评测 3D 多模态检索 SOTA 模型及其能力边界</p>
+    <p class="v2-stance">从评测到研究：先找到能力边界，再提出下一个问题。</p>
+    <dl class="v2-facts">
+      <div><dt>项目</dt><dd>腾讯游戏引擎图形学远程课题（AI+PCG-LLM 课题组）</dd></div>
+      <div><dt>研究方向</dt><dd>3D Multimodal Representation &amp; Retrieval</dd></div>
+      <div><dt>我的工作</dt><dd>跨模态 3D 检索评测 · 实验与训练</dd></div>
+      <div><dt>结项</dt><dd>成绩优异（2026.1-2026.07）</dd></div>
+    </dl>
+  </header>
+  <div class="v2-layout">
+    <nav class="v2-nav" aria-label="项目详情目录">
+      <div class="v2-nav-label">RESEARCH · 6 SECTIONS</div>
+      <a href="#tencent-1" class="active" aria-current="location"><span>01</span>研究背景</a>
+      <a href="#tencent-2"><span>02</span>研究问题</a>
+      <a href="#tencent-3"><span>03</span>技术路线</a>
+      <a href="#tencent-4"><span>04</span>我的工作</a>
+      <a href="#tencent-5"><span>05</span>研究收获</a>
+      <a href="#tencent-6"><span>06</span>技术关键词</a>
+    </nav>
+    <div class="v2-main">
+
+      <section class="v2-section" id="tencent-1">
+        <div class="v2-section-label"><span>01</span>研究背景</div>
+        <h4>研究背景与核心内容</h4>
+        <p><strong>研究背景</strong></p>
+        <p>程序化生成（PCG）是游戏生产中比较成熟的技术体系，随着基于大模型的AI能力的飞速发展，它将有力地赋能于PCG的技术体系。其中我们可以从预训练的大模型中挖掘出场景理解、场景分割、物件布局等潜在的信息，这将极大地有助于我们进行提示词驱动的程序化生成。</p>
+        <p><strong>核心内容</strong></p>
+        <p>通过LLM的语言理解能力、通过信息提取、通过fine-tune等方式来提取预训练大模型的内在能力。尤其是分类、空间理解、空间布局、语义图像关联性等，并利用这些能力来更好地完成下游任务。</p>
+      </section>
+
+      <section class="v2-section" id="tencent-2">
+        <div class="v2-section-label"><span>02</span>研究问题</div>
+        <h4>从 3D 表征到检索优化</h4>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>3D Representation</h5><p>预训练 LLM 如何提取具有语义区分度的 3D 特征？</p></div>
+          <div class="v2-pair"><h5>Cross-modal Alignment</h5><p>不同模态的 Embedding 如何实现有效的语义对齐？</p></div>
+          <div class="v2-pair"><h5>Retrieval Performance</h5><p>不同模型在跨模态检索任务中的表现有何差异？</p></div>
+          <div class="v2-pair"><h5>Model Optimization</h5><p>如何通过数据、训练策略与模型调整改善检索表现？</p></div>
+        </div>
+      </section>
+
+      <section class="v2-section" id="tencent-3">
+        <div class="v2-section-label"><span>03</span>技术路线</div>
+        <h4>从模型调研到实验优化</h4>
+        <div class="v2-pairs">
+          <div class="v2-pair"><h5>SOTA 模型调研与复现</h5><p>调研 OpenShape、Uni3D、UniGS、OneLLM 等代表性 3D 多模态模型，分析架构设计、特征提取方式与跨模态对齐机制，并开展复现。</p></div>
+          <div class="v2-pair"><h5>Benchmark 与数据构建</h5><p>基于课题组 Benchmark 开展模型评测；围绕风格迁移等研究方向，自主构建小规模 benchmark 与实验数据，探索不同数据分布和任务设置下的模型表现。</p></div>
+          <div class="v2-pair"><h5>跨模态检索评测</h5><p>把模型放进同一套查询与候选集，按模态组合和能力维度看差异；用 NDCG、Recall、mAP、排序一致性、类别一致率等指标，记录失败模式。</p></div>
+          <div class="v2-pair"><h5>实验设计与训练</h5><p>根据评测发现的瓶颈提出假设，参考 2025 年 embedding 检索上限相关研究，设计训练方法并做逐步重训练与微调。</p></div>
+        </div>
+        <figure class="v2-figure" style="margin-top:16px"><img data-src="assets/tencent/3d-retrieval-tasks.webp" alt="3D 多模态检索的典型任务"><figcaption>3D 多模态检索的典型任务：图→3D、文→3D、3D 描述、层级聚类。</figcaption></figure>
+        <div class="v2-table-wrap" style="margin-top:16px"><table class="v2-table"><thead><tr><th>维度</th><th>内容</th></tr></thead><tbody>
+          <tr><td>评测对象</td><td>3D 多模态 embedding 检索 SOTA 模型；图 / 点云 / 文本及组合</td></tr>
+          <tr><td>能力维度</td><td>分类 / 属性、空间理解、空间布局、语义图像关联</td></tr>
+          <tr><td>指标</td><td>NDCG@K、Recall@K、mAP、排序一致性（Kendall τ / Spearman ρ）、类别一致率</td></tr>
+          <tr><td>判定</td><td>同候选集 / 查询集；区分“没检索到”和“检索到但语义不对”；记录失败模式</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="v2-section" id="tencent-4">
+        <div class="v2-section-label"><span>04</span>我的工作</div>
+        <h4>从评测到研究：先找到边界，再提出下一个问题</h4>
+        <p>课题的指定 Benchmark 评测是团队工作，我参与其中；个人部分从拆解、复现 SOTA 开始。评测做下去，问题从“哪个模型分高”变成“它们到底在哪些维度可用、为什么错”。</p>
+        <p>我没有停在跑分：把评测结果当作线索，去调研前沿、提出假设、设计实验，并动手做训练与微调；也自己构建小 benchmark，去验证我关心的研究方向。</p>
+      </section>
+
+      <section class="v2-section" id="tencent-5">
+        <div class="v2-section-label"><span>05</span>研究收获</div>
+        <h4>从现象到假设，从假设到实验</h4>
+        <p>这段经历给我的，不只是单纯跑分，而是一套从现象到假设、从假设到实验的研究方法。</p>
+        <ul class="v2-list">
+          <li>我能把一个 benchmark 拆成可比较的维度，判断一个分数是否说明问题。</li>
+          <li>我能从失败模式反推假设，设计验证实验，并通过训练 / 微调验证判断。</li>
+          <li>我理解了 3D 表征、跨模态对齐、检索性能的主要路线和能力边界；知道不同模型强在哪、弱在哪。</li>
+          <li>我完成了从 benchmark 使用者到评测 / 研究设计者的转变。</li>
+        </ul>
+        <figure class="v2-figure tencent-certificate" style="margin-top:16px"><img data-src="assets/tencent/certificate.webp" alt="结项证书"><figcaption>结项证书：完成项目，成绩优异（2026.1-2026.07）。</figcaption></figure>
+      </section>
+
+      <section class="v2-section" id="tencent-6">
+        <div class="v2-section-label"><span>06</span>技术关键词</div>
+        <h4>技术关键词</h4>
+        <div class="tencent-tech">
+          <span>Python</span><span>PyTorch</span><span>3D Embedding</span><span>Contrastive Learning</span><span>Cross-modal Retrieval</span><span>Fine-tuning</span><span>Benchmark Evaluation</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</article>
+  </div>
+
+  <div id="answerStore">
+    <div class="kb-answer" data-title="实习经历" data-keys="实习经历|实习|inkmind|砚思|北大|孵化|mvp"><span class="kb-line">砚思智能科技有限公司（InkMind.AI） | AI 产品研发实习生 | 2026.08–2026.11</span><p>北京大学数字视频编解码技术国家工程实验室团队创立</p><ul><li>负责科研绘图 Agent LunoGraph 中生图链路的功能设计与落地，覆盖生成策略、检索方案与评测标准的设计；</li><li>参与开源科研 Skill 家族 CCFA-Skills 的科研绘图模块优化；</li><li>承担垂直领域 AI Agent 保研助手的调研与 MVP 骨架交付。</li></ul></div>
+    <div class="kb-answer" data-title="腾讯课题经历" data-keys="腾讯课题经历|课题经历|腾讯|课题|3d|多模态检索"><p>参与 3D 多模态检索方向研究，围绕 SOTA 模型开展技术调研、实验复现与检索效果评测，分析模型能力边界与适用场景。</p></div>
+    <div class="kb-answer" data-title="AI 实践" data-keys="ai 实践|其他经历|黑客松|hackathon|ai4s|xbotpark|获奖"><span class="kb-lead">黑客松与 AI4S 实践</span><span class="kb-sub">A. AI 原型 Hackathon</span><p>2025.11 xbotpark-华南理工 三等奖，软件赛道前三</p><p>面向家长的儿童行为困难识别反馈系统，能实时识别儿童日常行为、快速反馈/引导儿童困难、儿童模糊对话/求助反馈；</p><p>2025.12 xbotpark-港城 优秀奖</p><p>面向听力需求如听力下降/听障等人群的 AI 辅助眼镜，能实时识别多说话人声源并进行说话内容视觉归属，分析说话人语气、情感。</p><span class="kb-sub">B. AI4S &amp; Technical Practice</span><p>硕士在校期间，围绕医学影像、生物信息学与具身智能开展 AI 实践，涉及</p><ul><li>U-Net 残差注意力优化的肺部病灶识别</li><li>生信顶会 SpareFLIM （克服荧光寿命成像中的光子和时空稀疏度模型）的协同注意力优化</li><li>眼底病变辅助诊断 Agent</li><li>基于在线强化学习的人体运动学跳跃仿真模拟</li><li>VLM 经验驱动的抓取机器人</li></ul></div>
+    <div class="kb-answer" data-title="教育经历" data-keys="教育经历|教育|学历|电子信息|生物医学工程|湖北大学|本科|硕士|2027"><span class="kb-line">香港城市大学（东莞）| 生物医学工程（电子信息）| 硕士</span><p>聚焦 AI4S 与机器人学等方向，系统开展深度学习、多模态模型及智能体相关实践，完成医学影像、生物信息学与具身智能等课程项目。</p><span class="kb-line">湖北大学 | 化学工程与工艺 | 本科</span><p>拓展计算机学科知识体系，自主学习数据结构、计算机网络、操作系统、计算机组成原理等课程及前后端开发，参与全国大学生算法竞赛与软件项目实践。</p></div>
+    <div class="kb-answer" data-title="Agent Engineering" data-keys="agent engineering|agent|工作流|编排|上下文组织|工具调用|状态管理"><span class="kb-lead">从模型调用，到可靠的任务执行系统</span><p>Agent 的核心不在于让模型多轮思考，而在于让模型在明确的目标、上下文、工具和约束下，可靠地推进任务。好的 Agent Engineering，是把不确定的模型能力组织成可执行、可观察、可评估、可恢复的工作流。</p><ul><li>Workflow First：先拆任务与状态，再决定模型参与哪些环节；复杂任务分阶段编排，简单任务优先使用确定性逻辑。</li><li>Context &amp; Tool Design：按任务组织上下文、知识与工具接口，明确输入输出、权限和失败边界。</li><li>Observability：记录阶段状态、模型与工具调用、耗时、Token、异常及中间产物，让运行过程可追踪。</li><li>Evaluation &amp; Control：围绕真实任务定义验收标准，在关键节点设置校验、人工确认与失败回退，而不是只评价最终回答是否流畅。</li></ul></div>
+    <div class="kb-answer" data-title="产品论" data-keys="产品论|产品设计|产品价值|产品|交付标准"><span class="kb-lead">从真实问题出发，而不是只从模型能力出发</span><p>AI 产品不是给现有流程套一层对话框，而是重新判断哪些环节值得交给 AI、哪些必须由确定性工具完成、哪些决策应该留给人。产品设计的核心，是把用户目标转化为清晰的任务流程、交付标准和可验证的价值。</p><ul><li>先定义问题，再选择技术：识别用户、场景与真实摩擦，判断 AI 是否带来确定性方案难以提供的增量。</li><li>围绕完整任务设计体验：不止关注生成结果，也设计输入、等待、过程反馈、修改、验收与版本管理。</li><li>明确能力边界与责任归属：区分真实数据与生成内容、自动执行与人工确认；不确定时允许追问、暂停或回退。</li><li>用结果而非演示评价产品：从正确性、可理解性、可编辑性、完成效率与失败成本等维度定义交付质量，并持续收集反馈迭代。</li></ul></div>
+    <div class="kb-answer" data-title="RAG 方法论" data-keys="rag 方法论|rag|向量检索|引用溯源|召回|检索评测|方法论"><span class="kb-lead">检索的价值，不是给模型更多资料，而是给它正确的证据</span><p>RAG 不等于「向量数据库 + Prompt」。它解决的是模型在特定任务中需要什么知识、如何找到可信材料、如何组织有效上下文，以及如何让结论有据可查。检索质量决定证据上限，上下文组织影响模型能否正确使用证据，最终仍要回到任务效果与事实可靠性。</p><ul><li>检索要匹配知识形态：关键词、语义、结构化元数据和多模态特征各有适用场景，混合检索比盲目依赖单一相似度更灵活。</li><li>召回不等于可用：候选结果还需要筛选、排序、去噪与上下文组织；检索策略应由任务、置信度和成本共同决定。</li><li>证据必须保留边界：来源、版本与适用范围应可追溯；没有检索到，不代表事实不存在，更不能用模型生成补齐证据缺口。</li><li>评估端到端效果：同时关注检索相关性、答案忠实度、正确性、引用质量与响应成本，而不只看 Recall 或向量相似度。</li></ul></div>
+  </div>
   <dialog id="projectDialog">
     <div class="modal-wrap">
       <div class="modal-top">
@@ -264,192 +912,6 @@
       { name: '运行数据：用量统计、Trace 树与视觉审计', url: 'assets-crops/facet-trace-notop.webp' }
     ];
 
-    function facetCaseHTML() {
-      return `<article class="v2-prd">
-        <header class="v2-hero">
-          <div class="v2-topline"><span class="v2-status">VIDEO CONTENT WORKBENCH · 2026</span><span>内容工作台</span></div>
-          <p class="v2-summary">聊天式视频内容工作台：输入视频链接和你的想法，产出不同风格/平台的写作物</p>
-          <p class="v2-stance">用户想怎么写，就交付什么形态；复用与可复盘服务于这一次交付。</p>
-          <dl class="v2-facts">
-            <div><dt>服务谁</dt><dd>有视频素材、需要深度总结/不同平台文案等内容型写作的人。</dd></div>
-            <div><dt>我的工作</dt><dd>个人项目，独立负责——内容编译、写作编排、确定性排版与运行记录。</dd></div>
-          </dl>
-          <div class="v2-actions"><button class="case-gallery-btn v2-primary" data-project="facet">看图集 ↗</button><a href="https://github.com/JinglVan714/facet-studio" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-        </header>
-        <div class="v2-layout">
-          <nav class="v2-nav" aria-label="项目详情目录">
-            <div class="v2-nav-label">CASE STUDY · 8 SECTIONS</div>
-            <a href="#case-facet-1" class="active" aria-current="location"><span>01</span>项目概览</a>
-            <a href="#case-facet-2"><span>02</span>问题与机会</a>
-            <a href="#case-facet-3"><span>03</span>产品设计</a>
-            <a href="#case-facet-4"><span>04</span>系统架构</a>
-            <a href="#case-facet-5"><span>05</span>关键决策与实现</a>
-            <a href="#case-facet-6"><span>06</span>评测与迭代</a>
-            <a href="#case-facet-7"><span>07</span>最终成果</a>
-            <a href="#case-facet-8"><span>08</span>复盘与展望</a>
-          </nav>
-          <div class="v2-main">
-
-            <section class="v2-section" id="case-facet-1">
-              <div class="v2-section-label"><span>01</span>项目概览</div>
-              <h4>一条视频，多种写作物</h4>
-              <p>Facet Studio 是聊天式视频内容工作台，把一条视频编译成可复用内容资产，再按社媒平台（小红书、公众号等）与文体风格输出图文写作物，可按需扩展。</p>
-              <div class="v2-pairs" style="margin-top:16px">
-                <div class="v2-pair"><h5>项目类型</h5><p>AI 产品 / 多模态内容 Agent</p></div>
-                <div class="v2-pair"><h5>我的角色</h5><p>个人项目，独立负责——内容编译、写作编排、确定性排版与运行记录。</p></div>
-                <div class="v2-pair"><h5>当前状态</h5><p>能总结访谈/教程/会议等视频，按深度总结/课程讲义等文体产出图文写作物，适配公众号/小红书等平台风格。</p></div>
-              </div>
-            </section>
-
-            <section class="v2-section" id="case-facet-2">
-              <div class="v2-section-label"><span>02</span>问题与机会</div>
-              <h4>为什么值得做</h4>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>真实痛点</h5><p>访谈、教程、产品演示、会议等内容型视频本身有信息，但要产出想要的写作深度/文风/平台风格的写作物，需反复看视频、构思、排版。</p></div>
-                <div class="v2-pair"><h5>现有方案不足</h5><p>视频总结 Skill 缺乏可观测、确定性与可复用资产：一次会话产出一篇稿，换平台/文体重跑，过程与消耗留在会话里。Facet 弥补这些不足，并留有类 RSI 的扩展位——开发者可扩充内容包（平台/风格/文体）、调整生成策略，使用者可看决策过程、据此调整 Prompt 引导下一轮生成。</p></div>
-                <div class="v2-pair"><h5>AI 机会</h5><p>AI 先把视频转成可用材料（拉取总结、优化 ASR、对齐画面与语音时序），组织成可复用内容稿；写作按文体与平台要求组织内容，过程可见写作决策与运行消耗。</p></div>
-                <div class="v2-pair"><h5>产品边界</h5><ul class="v2-list">
-                  <li>一次请求一种形态，多形态是多次请求。</li>
-                  <li>只用视频里有的材料，材料不够说明覆盖范围，用户可开启联网调研优化，不硬编、不以其他视频补齐。</li>
-                  <li>写作评测不打包成分数，交付由作者确认。</li>
-                </ul></div>
-              </div>
-            </section>
-
-            <section class="v2-section" id="case-facet-3">
-              <div class="v2-section-label"><span>03</span>产品设计</div>
-              <h4>聊天里一张运行卡，预览、修改、验收</h4>
-              <p>从视频链接到可发布的图文写作物，运行进度实时可见，交付前由作者确认。</p>
-              <div class="v2-pairs" style="margin-top:16px">
-                <div class="v2-pair"><h5>入口</h5><p>prompt 输入视频链接/地址 + 写作要求（如形态、用途、语气等）。</p></div>
-                <div class="v2-pair"><h5>等待</h5><p>SSE 实时观察当前阶段、计划、视觉审计、字数/卡片/关键帧、交付状态。</p></div>
-                <div class="v2-pair"><h5>结果</h5><p>拿到对应文体与平台风格的图文写作物（如深度总结/课程讲义，落到公众号/小红书），可修改、重新生成、导出。</p></div>
-                <div class="v2-pair"><h5>验收</h5><p>作者确认后发布；旧版本保留。</p></div>
-              </div>
-              <h5 style="margin:18px 0 8px;color:#293b2a;font-size:14px">内容包：扩展文体与平台</h5>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>文体</h5><p>深度总结、长文、短视频脚本、种草文案……</p></div>
-                <div class="v2-pair"><h5>平台</h5><p>公众号、小红书、X、知乎……</p></div>
-                <div class="v2-pair"><h5>样例</h5><p>几篇同风格的好稿，给写作者参考。</p></div>
-                <div class="v2-pair"><h5>边界</h5><p>必须包含/避免、长度、人称、语气。</p></div>
-              </div>
-              <p class="v2-note">文体和平台是两个维度：同一份内容稿，可以写成深度总结或长文，再落到公众号或小红书；扩充内容包即可覆盖更多写作物。</p>
-              <div class="v2-figgrid">
-                <figure class="v2-figure"><img src="assets/facet-run-live.webp" alt="Facet 聊天与运行卡"><figcaption>聊天里一张运行卡：阶段、计划、视觉审计、字数/卡片/关键帧、交付状态。</figcaption></figure>
-                <figure class="v2-figure"><img src="assets/facet-preview.webp" alt="Facet 成品预览"><figcaption>写作物默认是排版后的预览：阅读页 / 公众号 / 小红书卡片 / PDF。</figcaption></figure>
-              </div>
-            </section>
-
-            <section class="v2-section" id="case-facet-4">
-              <div class="v2-section-label"><span>04</span>系统架构</div>
-              <h4>多模态编译链路 + LangGraph 六阶段编排</h4>
-              <p><strong>多模态编译链路：</strong>视频 → ASR/OCR + VLM → 带时间码段落/证据 → 去视频元信息的连续内容稿（+ 配图）。</p>
-              <p class="v2-note"><strong>LangGraph 六阶段：</strong>Intake → Plan → Approval → Write → Typeset → Review。</p>
-              <div class="v2-pairs" style="margin-top:16px">
-                <div class="v2-pair"><h5>Planner</h5><p>定形态、角度、Brief（写什么、给谁、什么角度、用什么图）。</p></div>
-                <div class="v2-pair"><h5>Writer</h5><p>一个写作物一次成稿正文；不设写后复审改稿循环。</p></div>
-                <div class="v2-pair"><h5>确定性工具</h5><p>配图与排版交确定性工具，模型只负责内容结构。</p></div>
-              </div>
-              <p class="v2-note"><strong>Runtime Harness：</strong>每次请求独立成 run 并全程留 trace；SSE 实时看运行进度与决策（阶段/计划/字数/视觉审计）；运行看板整体看 stages 时间线、模型/工具调用、tokens/耗时/失败点，均可回查。</p>
-              <figure class="v2-figure" style="margin-top:16px"><img src="assets-crops/facet-trace-notop.webp" alt="Facet 运行数据"><figcaption>运行数据：用量统计、Trace 树与视觉审计（顶端免责声明略）；阶段、调用、决策、token、耗时可下钻。</figcaption></figure>
-            </section>
-
-            <section class="v2-section" id="case-facet-5">
-              <div class="v2-section-label"><span>05</span>关键决策与实现</div>
-              <h4>三个决定：内容只整理一次，稿只写一次，排版不交给模型</h4>
-              <details class="v2-details"><summary>决策一 · 内容只整理一次</summary><div class="v2-details-body">
-                <p>视频先整理成一份内容稿 + 配图；写作者只读这份稿，不知道来源。写作者需要的是“这件事的完整内容”，不是一棵拆到原子级的逻辑关系树。</p>
-                <p style="margin-top:10px"><strong>Prompt 结构：</strong>Writer 以核心方法 + 平台/文体 + 样例为 System Prompt，Brief + 内容稿为 User Prompt；正文不出现“视频里说/本视频”这类工作痕迹，来源只在需要时自然出现。</p>
-                <p style="margin-top:10px"><strong>代价：</strong>内容稿可能丢细节；写作者不核验来源；需要事后做引语/数字检查。</p>
-              </div></details>
-              <details class="v2-details"><summary>决策二 · 稿只写一次</summary><div class="v2-details-body">
-                <p>规划器只决定“写什么、给谁、什么角度、用什么图”；每个写作物一个写作者，一次写完。不做“写作者写完 → 审稿 Agent 再改”的循环；修改 = 新请求 + 新写作者，旧版本保留。</p>
-                <p style="margin-top:10px">避免“第二作者”改稿与上下文漂移，文风一致、失败有界；计划可在写作前确认，交付前再次确认。</p>
-                <p style="margin-top:10px"><strong>代价：</strong>没有自动改稿；计划质量决定上限；部分问题须由作者在交付前判断。</p>
-              </div></details>
-              <details class="v2-details"><summary>决策三 · 排版不交给模型</summary><div class="v2-details-body">
-                <p>模型只输出 Markdown/结构；HTML、公众号长栏、小红书卡片、PDF 等由本地确定性工具生成。</p>
-                <p style="margin-top:10px"><strong>插图筛选：</strong>仅选用不可替代、画面整洁、权属清晰、高信息价值、与段落严格对应的帧；无合格素材时，以表格、SVG、文字承担表达，不强行填入关键帧。</p>
-                <p style="margin-top:10px"><strong>代价：</strong>视觉丰富度受限；视觉审计需投入时间。</p>
-              </div></details>
-              <p class="v2-note">写作上下文 tokens：同一批样本，写作时读内容稿 vs 读旧关系树。</p>
-              <div class="v2-table-wrap"><table class="v2-table"><thead><tr><th>口径</th><th>三个样本的写作 tokens</th><th>说明</th></tr></thead><tbody>
-                <tr><td>旧链路</td><td>58.2k / 44.6k / 85.4k</td><td>基线</td></tr>
-                <tr><td>内容稿进上下文</td><td>10.8k / 10.4k / 13.9k</td><td>内容稿代替关系树进上下文</td></tr>
-                <tr><td>复测</td><td>13.0k / 7.5k / 21.6k</td><td>对旧链路平均 −77.6%</td></tr>
-              </tbody></table></div>
-              <details class="v2-details"><summary>为什么不只是做一个视频总结 Skill</summary><div class="v2-details-body">
-                <p>视频总结回答的是“这个视频讲了什么”；Facet 回答的是“这条视频能变成什么”。Facet 不是把视频压缩成一段文字，而是让视频内容变得可理解、可检索、可复用。</p>
-                <p style="margin-top:10px">视频只编译一次，得到一份带关键帧的内容稿；再按不同文体、平台写成可交付的写作物。Summary 是一个结果，Content Production 才是一条完整的工作流。视频 → 内容表示 → 多形态内容。</p>
-                <p style="margin-top:10px">Skill 可以很复杂，也能做好视频理解；差别在“写完以后”：一次会话产出一篇稿件，换平台/文体需重跑，读取、修改、失败点与消耗通常留在会话里，不形成可复用的内容资产与可回看的运行记录。Facet 将该链路做成系统：内容稿是中间层，写作、排版、验收、记录各司其职。</p>
-              </div></details>
-            </section>
-
-            <section class="v2-section" id="case-facet-6">
-              <div class="v2-section-label"><span>06</span>评测与迭代</div>
-              <h4>写作质量难用一个分数说清，把能核对的事实留下来</h4>
-              <p>不把写作质量包装成单一分数，而是留存可核对的事实，最终判断交由作者；一次运行的读取、调用与失败点均可回看。</p>
-              <h5 style="margin:18px 0 8px;color:#293b2a;font-size:14px">内容评测方法</h5>
-              <div class="v2-table-wrap"><table class="v2-table"><thead><tr><th>维度</th><th>看什么</th><th>现在怎么落地</th></tr></thead><tbody>
-                <tr><td>视频理解</td><td>关键信息、观点、案例是否准确；有没有幻觉、事实错误或遗漏</td><td>抽样核验 + 引语/数字回查</td></tr>
-                <tr><td>内容组织</td><td>主题、结构、逻辑、冗余；有没有无意义扩写</td><td>编辑审读，不打分</td></tr>
-                <tr><td>内容适配</td><td>同一条视频换文体/平台，是否真的调整表达，而不只是换标题和语气</td><td>同一条视频连续要多种形态，对比</td></tr>
-                <tr><td>成品交付</td><td>能否直接阅读/使用；排版、图片、引用是否合理；还需多少人工二次编辑</td><td>交付确认 + 记录修改量</td></tr>
-                <tr><td>效率与稳定性</td><td>耗时、tokens、失败/恢复、能否追溯来源和过程</td><td>运行记录</td></tr>
-              </tbody></table></div>
-              <p class="v2-note"><strong>端到端案例：</strong>28 分钟视频产出 3031 字长文，单次运行总消耗 52815 文本 tokens；阶段、调用、决策、失败点、用量全程可回查。</p>
-              <div class="v2-pairs" style="margin-top:16px">
-                <div class="v2-pair"><h5>检查产物</h5><p>阅读页、公众号、卡片、PDF 是否生成、能否打开、是否符合对应形态；有没有缺段、缺图、排版错位。</p></div>
-                <div class="v2-pair"><h5>检查过程</h5><p>阶段、顺序、交付确认、失败点、用量是否留下记录；失败是否原样保留，修改是否覆盖旧记录。</p></div>
-                <div class="v2-pair"><h5>检查引语与数字</h5><p>正文里的引语、数字、例子能不能回到内容稿核对；材料不足时有没有说明范围。</p></div>
-                <div class="v2-pair"><h5>检查交付门</h5><p>未确认的写作物是否被拦在发布门外。</p></div>
-              </div>
-              <h5 style="margin:18px 0 8px;color:#293b2a;font-size:14px">兜底</h5>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>材料不足</h5><p>展示当前材料范围；补文本或缩小写作范围；不硬编、不以其他视频补齐。</p></div>
-                <div class="v2-pair"><h5>关键帧不合格</h5><p>关键帧面临肖像权、信息价值不全、内容密度低等问题，无合格素材时以生成 SVG 图表承担表达，不强行填入截图。</p></div>
-                <div class="v2-pair"><h5>生成失败/未知</h5><p>失败原样保留；未知调用不自动重放；修好后也不覆盖原记录。</p></div>
-                <div class="v2-pair"><h5>未确认</h5><p>标记草稿，不自动对外；交付由作者决定，而非分数。</p></div>
-              </div>
-              <p class="v2-note">最值得记录的是交付前编辑修改成本：成品距可发布所需的修改量，较抽象写作分更具实际意义。编造引文、数字不符、未确认即对外，任一项出现均需修复后复测；作者确认是发布门。</p>
-            </section>
-
-            <section class="v2-section v2-review" id="case-facet-7">
-              <div class="v2-section-label"><span>07</span>最终成果</div>
-              <h4>业务价值 · 创新点</h4>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>业务价值</h5><p>内容型视频有信息，但产出合用的写作物要反复过视频、构思、排版。Facet 把视频编译成可复用内容稿，按用户想要的文体与平台一次交付，换形态直接复用、不重走全流程，降低内容生产成本。</p></div>
-                <div class="v2-pair"><h5>已实现</h5><p>能处理小红书/公众号平台风格，深度总结/课程讲义文体。</p></div>
-                <div class="v2-pair"><h5>创新点</h5><ul class="v2-list">
-                  <li>内容稿中间层：视频编译一次、多形态复用，区别于一次性视频总结。</li>
-                  <li>确定性排版 + 稿只写一次：模型只管内容结构，排版交确定性工具，无第二作者循环、失败有界。</li>
-                  <li>运行时可观测：全程 trace + SSE，运行进度与决策可见。</li>
-                  <li>可扩展内容包：平台/文体/样例预置，开发者可扩充、使用者可据决策调 Prompt。</li>
-                </ul></div>
-              </div>
-              <div class="v2-actions" style="margin-top:16px"><button class="case-gallery-btn v2-primary" data-project="facet">看产品界面与图集 ↗</button></div>
-            </section>
-
-            <section class="v2-section" id="case-facet-8">
-              <div class="v2-section-label"><span>08</span>复盘与展望</div>
-              <h4>当前限制与下一步</h4>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>当前限制</h5><ul class="v2-list">
-                  <li>内容稿可能丢细节，视频本身质量、认知/表述存在局限，来源核验/内容补充优化的边界难以界定。</li>
-                  <li>没有自动改稿，计划质量决定上限。</li>
-                  <li>视觉丰富度受确定性排版限制。</li>
-                  <li>写作质量难用单一分数衡量。</li>
-                </ul></div>
-                <div class="v2-pair"><h5>下一步</h5><ul class="v2-list">
-                  <li>扩充内容包覆盖更多文体/平台。</li>
-                  <li>引入受限自动改稿：另设宏观 Agent 链路分析诉求/目标、观察写作 trace 及对应产物，配合适当模型补充，进行类 RSI 优化。</li>
-                </ul></div>
-              </div>
-            </section>
-
-          </div>
-        </div>
-      </article>`;    }
 
     const CCFA_GALLERY = [
       { name: 'CCFA-Skills logo', url: 'assets/ccfa/ccfaskills.webp' },
@@ -473,261 +935,7 @@
       { name: '技能协作边界', url: 'assets/ccfa/ccfa-skills-routing.zh-CN.svg' }
     ];
 
-    function ccfaCaseHTML() {
-      return `<article class="v2-prd">
-        <header class="v2-hero">
-          <div class="v2-topline"><span class="v2-status">OPEN-SOURCE RESEARCH SKILLS · 2026</span><span>CCF-A 论文工作流</span></div>
-          <p class="v2-summary">面向 CCF-A 论文工作流的开源 Skill 家族：18 个分工明确的 skill，覆盖选题、文献、实验、写作、绘图、评审、回复与投稿；交接时保留研究问题、证据和结论。</p>
-          <p class="v2-stance">论文不是等待逐项填充的文档，而是一条需要在反复修改中保持连贯的研究故事线。</p>
-          <dl class="v2-facts">
-            <div><dt>项目</dt><dd>CCFA-Skills（开源，仓库 4.3k+ stars）</dd></div>
-          </dl>
-          <div class="ccfa-chips"><span>18 skills</span><span>4.3k+ stars</span><span>科研绘图</span></div>
-          <div class="v2-actions"><button class="case-gallery-btn v2-primary" data-project="ccfa">看图集 ↗</button><a href="https://github.com/mikubaka88/CCFA-Skills" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-        </header>
-        <div class="v2-layout">
-          <nav class="v2-nav" aria-label="项目详情目录">
-            <div class="v2-nav-label">CASE STUDY · 7 SECTIONS</div>
-            <a href="#ccfa-1" class="active" aria-current="location"><span>01</span>项目概览</a>
-            <a href="#ccfa-2"><span>02</span>问题与机会</a>
-            <a href="#ccfa-3"><span>03</span>产品设计</a>
-            <a href="#ccfa-4"><span>04</span>系统架构</a>
-            <a href="#ccfa-5"><span>05</span>关键决策与实现</a>
-            <a href="#ccfa-6"><span>06</span>评测与迭代</a>
-            <a href="#ccfa-7"><span>07</span>最终成果</a>
-          </nav>
-          <div class="v2-main">
 
-            <section class="v2-section" id="ccfa-1">
-              <div class="v2-section-label"><span>01</span>项目概览</div>
-              <h4>论文是一条研究故事线，18 个 skill 分工接力</h4>
-              <p>CCFA-Skills 是面向 CCF-A 论文工作流的开源 Skill 家族，18 个分工明确的 skill 覆盖选题、文献、实验、写作、绘图、评审、回复与投稿，把从 idea 到投稿的论文工作串成一条连贯的研究故事线；绘图模块是其中一个独立 skill。</p>
-              <div class="v2-pairs" style="margin-top:16px">
-                <div class="v2-pair"><h5>项目类型</h5><p>开源 Skill 家族 / Agent 能力封装</p></div>
-                <div class="v2-pair"><h5>我的角色</h5><p>co-author，参与优化绘图模块生图链路；整理绘图素材。</p></div>
-                <div class="v2-pair"><h5>当前状态</h5><p>绘图模块支持数据图、方法图、已有图修改三类任务；家族可在 Codex / Claude Code / Cursor / Gemini CLI 安装，按任务调用。</p></div>
-              </div>
-            </section>
-
-            <section class="v2-section" id="ccfa-2">
-              <div class="v2-section-label"><span>02</span>问题与机会</div>
-              <h4>为什么需要 Skill 家族</h4>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>用户与场景</h5><p>CCF-A 论文作者与课题组，论文需在反复修改中保持研究问题、证据与结论连贯。</p></div>
-                <div class="v2-pair"><h5>真实痛点</h5><p>论文推进的困难彼此相连——检索要忠于来源、实验要遵循协议、写作要围绕论证、评审要保持独立判断，一个长 prompt 很难同时做好；文献事实、实验数字与正文结论在反复修改中逐渐脱节。绘图侧，数据图、方法图与已有图修改的输入、画法、交付约束各不相同；常见做法为画面完整编造模块、为对齐删内容，把“导出成功”当“能改”。</p></div>
-                <div class="v2-pair"><h5>AI 机会</h5><p>把绘图能力抽象为可复用 Skill，按任务调用对应专业能力，统一前置仍执行；交接复用已生效规则，保留研究问题、证据与结论。</p></div>
-                <div class="v2-pair"><h5>产品边界</h5><p>缺失事实保持缺失，不为画面完整编造；参考只借视觉语言，不借数据、结论与对象身份；交付说明实际可编辑程度。</p></div>
-              </div>
-            </section>
-
-            <section class="v2-section" id="ccfa-3">
-              <div class="v2-section-label"><span>03</span>产品设计</div>
-              <h4>18 个 skill 按任务调用，绘图独立成 skill</h4>
-              <p>18 个 skill 按任务调用，不要求从头走到尾；每个产物有一位负责整合与交付的主责 skill，其他 skill 按依赖参与。绘图单独成一个 skill：数据图、方法图与已有图修改的输入、画法和交付约束各不相同。</p>
-              <p class="v2-note">论文推进的六个环节；任务按需调用，不必每次走完整条流程。</p>
-              <div class="ccfa-stage-map">
-                <div class="ccfa-stage">选题<br>判断 / 发展</div>
-                <div class="ccfa-stage">文献<br>检索 / 追踪</div>
-                <div class="ccfa-stage">实验<br>设计 / 工程</div>
-                <div class="ccfa-stage">写作<br>起草 / 润色</div>
-                <div class="ccfa-stage hl">绘图<br>数据 / 方法 / 修改</div>
-                <div class="ccfa-stage">评审 / 投稿<br>评审 / 回复 / 检查</div>
-              </div>
-            </section>
-
-            <section class="v2-section" id="ccfa-4">
-              <div class="v2-section-label"><span>04</span>系统架构</div>
-              <h4>家族四组分工，绘图模块两条工具路线</h4>
-              <figure class="ccfa-figure wide" style="margin-top:16px"><img src="assets/ccfa/ccfa-skills-architecture.zh-CN.svg" alt="CCFA-Skills 家族架构"><figcaption>家族按四组分工：研究方向、证据构建、论文叙事、科研交付；统一前置后进入具体 skill。</figcaption></figure>
-              <div class="v2-pairs" style="margin-top:16px">
-                <div class="v2-pair"><h5>方法图 → 图像模型</h5><p>方法图、架构图、流程图：让模型完成整张构图，保留紧凑、对齐、清楚连线和高信息量；不先搭矢量骨架，也不把成图重建为 SVG 或 PPT 形状。</p></div>
-                <div class="v2-pair"><h5>数据图 → Python + 模板</h5><p>选中模板后沿用它的 JSON 和 Python 绘制代码；换真实数据时保留布局、字号、配色、图层和统计定义。选图按要表达的关系路由，模板库覆盖常见分析场景。</p></div>
-              </div>
-              <p class="v2-note">方法图交给图像模型，数据图交给 Python + 模板；两条路径分开，各自解决自己的问题。</p>
-            </section>
-
-            <section class="v2-section" id="ccfa-5">
-              <div class="v2-section-label"><span>05</span>关键决策与实现</div>
-              <h4>三类任务分流、提示词三阶段、好图四条件</h4>
-              <p>以下决策围绕绘图模块的能力封装，co-author 参与优化。</p>
-              <details class="v2-details"><summary>决策一 · 三类任务分流：数据图 / 方法图 / 已有图修改</summary><div class="v2-details-body">
-                <p><strong>问题：</strong>三类任务混用一套画法，输入与交付约束错配。</p>
-                <div class="v2-table-wrap" style="margin-top:10px"><table class="v2-table"><thead><tr><th>任务</th><th>输入与画法</th><th>交付</th></tr></thead><tbody>
-                  <tr><td>数据图（数值 / 消融 / 统计）</td><td>真实数据 + 选定模板的 JSON/Python；换数据不换布局、字号、配色和统计定义</td><td>可复现的图 + Python/JSON 源；PNG 默认，PDF/SVG 按需</td></tr>
-                  <tr><td>方法图（方法 / 架构 / 流程）</td><td>论文方法、图注和参考图；三阶段：整理提示词 → 整图初稿 → 同提示词微调</td><td>PNG；放进 PPTX/PDF 仍是位图，说明实际可编辑程度</td></tr>
-                  <tr><td>已有图修改</td><td>当前图或原始源；只改请求区域及其连接，不重跑三阶段</td><td>修改后的图或源文件，说明可改范围</td></tr>
-                </tbody></table></div>
-              </div></details>
-              <details class="v2-details"><summary>决策二 · 先定“画什么”再写提示词，三阶段成图</summary><div class="v2-details-body">
-                <p><strong>问题：</strong>提示词沦为图的美化描述，科学关系丢失。</p>
-                <p style="margin-top:10px"><strong>决策：</strong>生成前先读方法、图注、数据，明确读者看完要学到什么；区分必要对象与真实关系、解释性因果与实际计算；参考图按角色使用，外观参考不提供新科学事实。</p>
-                <div class="v2-pairs" style="margin-top:10px">
-                  <div class="v2-pair"><h5>读者要学到什么</h5><p>图在这篇论文里承担什么角色：讲方法主线、对比结果，还是补充细节；它决定读法、主次和信息密度。</p></div>
-                  <div class="v2-pair"><h5>必要对象与真实关系</h5><p>输入、输出、模块、连接和方向必须来自论文；缺失的部分明确问，不替论文补。</p></div>
-                  <div class="v2-pair"><h5>解释性因果，还是实际计算</h5><p>“为什么这样设计”和“实际怎么算”是两回事；图可以把机制讲清楚，但不能把没有直接观测到的量画成输入。</p></div>
-                  <div class="v2-pair"><h5>参考图的角色</h5><p>参考图按角色使用：科学内容、构图、对象外观、字体或配色；外观参考不提供新的科学事实，也不搬用无关的标签、结论或图像。</p></div>
-                </div>
-                <ol class="v2-flow" style="grid-template-columns:1fr;margin-top:10px">
-                  <li><span class="v2-actor">第一步</span><strong>整理提示词</strong><p>内容、参考图角色、视觉与交付要求；保留科学对象、关系、标签、公式和重要连接。</p></li>
-                  <li><span class="v2-actor">第二步</span><strong>生成整张初稿</strong><p>带提示词、参考图和文章材料，让图像模型完成整张构图；不先搭矢量骨架。</p></li>
-                  <li><span class="v2-actor">第三步</span><strong>微调成稿</strong><p>只修实际缺陷，保留已接受的布局、对象、标签和拓扑；成稿是交付的 PNG。</p></li>
-                </ol>
-              </div></details>
-              <figure class="ccfa-figure wide" style="margin-top:16px"><img src="assets/ccfa/ccfa-skills-artifacts.zh-CN.svg" alt="方法图三阶段"><figcaption>方法图三阶段：整理提示词 → 整图生成 → 同提示词微调；交付 PNG。</figcaption></figure>
-              <details class="v2-details"><summary>决策三 · 好图四条件：内容 / 阅读 / 修改 / 交付</summary><div class="v2-details-body">
-                <p><strong>问题：</strong>“好图”停留在好看，落不到可检查。</p>
-                <div class="v2-pairs" style="margin-top:10px">
-                  <div class="v2-pair"><h5>内容成立</h5><p>数值、关系、对象、标签、公式与论文和数据一致；缺失的事实保持缺失，不为了画面完整编一个模块。</p></div>
-                  <div class="v2-pair"><h5>阅读成立</h5><p>按论文最终栏宽和字号检查：读者能顺着图读懂论证，主次清楚，连线不绕，颜色服务于阅读；不靠删内容换整齐。</p></div>
-                  <div class="v2-pair"><h5>修改有路径</h5><p>数据图保留模板的 JSON/Python 与真实数据；方法图保留提示词和成图，可同提示词微调或局部修改；已有图保留当前图或原始源。</p></div>
-                  <div class="v2-pair"><h5>交付可落地</h5><p>按目标期刊模板和最终尺寸交付，并说清实际可编辑程度；各任务的具体交付格式见决策一任务表。</p></div>
-                </div>
-              </div></details>
-            </section>
-
-            <section class="v2-section" id="ccfa-6">
-              <div class="v2-section-label"><span>06</span>评测与迭代</div>
-              <h4>按最终纸面尺寸验收，失败可定位可退</h4>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>内容核对</h5><p>把图里的数值、关系、对象、标签和公式逐项对回论文与数据；对不上就回到材料或提示词，不靠改图掩盖。</p></div>
-                <div class="v2-pair"><h5>版面检查</h5><p>按论文最终栏宽和字号看对齐、间距、连线、遮挡和颜色；缩到最终尺寸仍可读，才算通过。</p></div>
-                <div class="v2-pair"><h5>交付检查</h5><p>交付时说清哪些能改、哪些是位图、改完怎么复查；不把“导出成功”当“能改”。</p></div>
-                <div class="v2-pair"><h5>模板保真</h5><p>数据图对照原模板的布局、字号、配色、图层和统计定义；不重新跑 demo、不换一个相似基础图。</p></div>
-              </div>
-              <p class="v2-note">怎么验：用仓库里的绘图示例和脚本回归；发现问题时回到材料、提示词或局部修改。</p>
-              <div class="v2-pairs" style="margin-top:16px">
-                <div class="v2-pair"><h5>缺材料</h5><p>缺失的材料明确写出来；能补的先补，补不上就保留缺口。</p></div>
-                <div class="v2-pair"><h5>生成失败</h5><p>失败生成不覆盖可用结果；先判断是材料、提示词或参考图还是局部缺陷，再决定修哪一层，不盲目重试生成。</p></div>
-                <div class="v2-pair"><h5>图不合格</h5><p>先定位问题：内容不对回到材料，关系不对回到提示词或参考图，局部缺陷只修局部；不以重新生成代替问题定位。</p></div>
-              </div>
-              <p class="v2-note">兜底的顺序：先补材料，再修提示词或参考图，最后只修局部；已有图能改就不重画。</p>
-            </section>
-
-            <section class="v2-section v2-review" id="ccfa-7">
-              <div class="v2-section-label"><span>07</span>最终成果</div>
-              <h4>业务价值 · 创新点 · 个人贡献</h4>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>业务价值</h5><p>论文推进中检索、实验、写作、评审的困难彼此相连，文献事实、实验数字与正文结论在反复修改中容易脱节，一个长 prompt 难以兼顾。CCFA-Skills 让论文工作按任务分工接力、交接保住研究问题与证据，使研究故事线在反复修改中保持连贯，减少脱节与返工。</p></div>
-                <div class="v2-pair"><h5>已实现</h5><ul class="v2-list">
-                  <li>18 skill 可在 Codex / Claude Code / Cursor / Gemini CLI 安装，按任务调用。</li>
-                  <li>交接保留研究问题/证据/结论。</li>
-                  <li>绘图模块处理三类任务，交付说明可编辑程度。</li>
-                </ul></div>
-                <div class="v2-pair"><h5>创新点</h5><ul class="v2-list">
-                  <li>以 Skill 家族替代单一长 prompt：18 个专业 skill 按任务调用、主责路由整合产物，各司其职。</li>
-                  <li>上下文交接机制：交接保留研究问题、证据与结论，复用已生效规则，跨任务不丢上下文。</li>
-                  <li>绘图能力工具化：三类任务分流 + 提示词三阶段，科研图可核对、可继续改。</li>
-                </ul></div>
-                <div class="v2-pair"><h5>个人贡献 · 生图 Skill</h5><p>拆解评测同类科研绘图 Skill 与生图技术，围绕科学内容组织、视觉设计输入、PPT 可编辑交付等方向提出改进项，纳入生图 Skill 的参考引导构图与可编辑交付设计。</p></div>
-                <div class="v2-pair"><h5>个人贡献 · 绘图素材</h5><ul class="v2-list">
-                  <li>沉淀 4 套配色方案、1000+ SVG 图标与变体。</li>
-                  <li>参与视觉引导标注，交付 14 种不同研究方向 / 6 类图型的精选视觉素材包。</li>
-                  <li>LunoGraph 交付的素材库也可兼容 CCFA-Skills。</li>
-                </ul></div>
-              </div>
-              <div class="v2-actions" style="margin-top:16px"><button class="case-gallery-btn v2-primary" data-project="ccfa">看家族图与绘图示例 ↗</button></div>
-              <p class="v2-lesson">论文不是逐项填充的文档，而是反复修改中保持连贯的研究故事线。</p>
-            </section>
-
-          </div>
-        </div>
-      </article>`;    }
-
-    function tencentCaseHTML() {
-      return `<article class="v2-prd">
-        <header class="v2-hero">
-          <div class="v2-topline"><span class="v2-status">RESEARCH PROJECT · 2026</span><span>腾讯 IEG · AI Research</span></div>
-          <p class="v2-summary">评测 3D 多模态检索 SOTA 模型及其能力边界</p>
-          <p class="v2-stance">从评测到研究：先找到能力边界，再提出下一个问题。</p>
-          <dl class="v2-facts">
-            <div><dt>项目</dt><dd>腾讯游戏引擎图形学远程课题（AI+PCG-LLM 课题组）</dd></div>
-            <div><dt>研究方向</dt><dd>3D Multimodal Representation &amp; Retrieval</dd></div>
-            <div><dt>我的工作</dt><dd>跨模态 3D 检索评测 · 实验与训练</dd></div>
-            <div><dt>结项</dt><dd>成绩优异（2026.1-2026.07）</dd></div>
-          </dl>
-        </header>
-        <div class="v2-layout">
-          <nav class="v2-nav" aria-label="项目详情目录">
-            <div class="v2-nav-label">RESEARCH · 6 SECTIONS</div>
-            <a href="#tencent-1" class="active" aria-current="location"><span>01</span>研究背景</a>
-            <a href="#tencent-2"><span>02</span>研究问题</a>
-            <a href="#tencent-3"><span>03</span>技术路线</a>
-            <a href="#tencent-4"><span>04</span>我的工作</a>
-            <a href="#tencent-5"><span>05</span>研究收获</a>
-            <a href="#tencent-6"><span>06</span>技术关键词</a>
-          </nav>
-          <div class="v2-main">
-
-            <section class="v2-section" id="tencent-1">
-              <div class="v2-section-label"><span>01</span>研究背景</div>
-              <h4>研究背景与核心内容</h4>
-              <p><strong>研究背景</strong></p>
-              <p>程序化生成（PCG）是游戏生产中比较成熟的技术体系，随着基于大模型的AI能力的飞速发展，它将有力地赋能于PCG的技术体系。其中我们可以从预训练的大模型中挖掘出场景理解、场景分割、物件布局等潜在的信息，这将极大地有助于我们进行提示词驱动的程序化生成。</p>
-              <p><strong>核心内容</strong></p>
-              <p>通过LLM的语言理解能力、通过信息提取、通过fine-tune等方式来提取预训练大模型的内在能力。尤其是分类、空间理解、空间布局、语义图像关联性等，并利用这些能力来更好地完成下游任务。</p>
-            </section>
-
-            <section class="v2-section" id="tencent-2">
-              <div class="v2-section-label"><span>02</span>研究问题</div>
-              <h4>从 3D 表征到检索优化</h4>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>3D Representation</h5><p>预训练 LLM 如何提取具有语义区分度的 3D 特征？</p></div>
-                <div class="v2-pair"><h5>Cross-modal Alignment</h5><p>不同模态的 Embedding 如何实现有效的语义对齐？</p></div>
-                <div class="v2-pair"><h5>Retrieval Performance</h5><p>不同模型在跨模态检索任务中的表现有何差异？</p></div>
-                <div class="v2-pair"><h5>Model Optimization</h5><p>如何通过数据、训练策略与模型调整改善检索表现？</p></div>
-              </div>
-            </section>
-
-            <section class="v2-section" id="tencent-3">
-              <div class="v2-section-label"><span>03</span>技术路线</div>
-              <h4>从模型调研到实验优化</h4>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>SOTA 模型调研与复现</h5><p>调研 OpenShape、Uni3D、UniGS、OneLLM 等代表性 3D 多模态模型，分析架构设计、特征提取方式与跨模态对齐机制，并开展复现。</p></div>
-                <div class="v2-pair"><h5>Benchmark 与数据构建</h5><p>基于课题组 Benchmark 开展模型评测；围绕风格迁移等研究方向，自主构建小规模 benchmark 与实验数据，探索不同数据分布和任务设置下的模型表现。</p></div>
-                <div class="v2-pair"><h5>跨模态检索评测</h5><p>把模型放进同一套查询与候选集，按模态组合和能力维度看差异；用 NDCG、Recall、mAP、排序一致性、类别一致率等指标，记录失败模式。</p></div>
-                <div class="v2-pair"><h5>实验设计与训练</h5><p>根据评测发现的瓶颈提出假设，参考 2025 年 embedding 检索上限相关研究，设计训练方法并做逐步重训练与微调。</p></div>
-              </div>
-              <figure class="v2-figure" style="margin-top:16px"><img src="assets/tencent/3d-retrieval-tasks.webp" alt="3D 多模态检索的典型任务"><figcaption>3D 多模态检索的典型任务：图→3D、文→3D、3D 描述、层级聚类。</figcaption></figure>
-              <div class="v2-table-wrap" style="margin-top:16px"><table class="v2-table"><thead><tr><th>维度</th><th>内容</th></tr></thead><tbody>
-                <tr><td>评测对象</td><td>3D 多模态 embedding 检索 SOTA 模型；图 / 点云 / 文本及组合</td></tr>
-                <tr><td>能力维度</td><td>分类 / 属性、空间理解、空间布局、语义图像关联</td></tr>
-                <tr><td>指标</td><td>NDCG@K、Recall@K、mAP、排序一致性（Kendall τ / Spearman ρ）、类别一致率</td></tr>
-                <tr><td>判定</td><td>同候选集 / 查询集；区分“没检索到”和“检索到但语义不对”；记录失败模式</td></tr>
-              </tbody></table></div>
-            </section>
-
-            <section class="v2-section" id="tencent-4">
-              <div class="v2-section-label"><span>04</span>我的工作</div>
-              <h4>从评测到研究：先找到边界，再提出下一个问题</h4>
-              <p>课题的指定 Benchmark 评测是团队工作，我参与其中；个人部分从拆解、复现 SOTA 开始。评测做下去，问题从“哪个模型分高”变成“它们到底在哪些维度可用、为什么错”。</p>
-              <p>我没有停在跑分：把评测结果当作线索，去调研前沿、提出假设、设计实验，并动手做训练与微调；也自己构建小 benchmark，去验证我关心的研究方向。</p>
-            </section>
-
-            <section class="v2-section" id="tencent-5">
-              <div class="v2-section-label"><span>05</span>研究收获</div>
-              <h4>从现象到假设，从假设到实验</h4>
-              <p>这段经历给我的，不只是单纯跑分，而是一套从现象到假设、从假设到实验的研究方法。</p>
-              <ul class="v2-list">
-                <li>我能把一个 benchmark 拆成可比较的维度，判断一个分数是否说明问题。</li>
-                <li>我能从失败模式反推假设，设计验证实验，并通过训练 / 微调验证判断。</li>
-                <li>我理解了 3D 表征、跨模态对齐、检索性能的主要路线和能力边界；知道不同模型强在哪、弱在哪。</li>
-                <li>我完成了从 benchmark 使用者到评测 / 研究设计者的转变。</li>
-              </ul>
-              <figure class="v2-figure tencent-certificate" style="margin-top:16px"><img src="assets/tencent/certificate.webp" alt="结项证书"><figcaption>结项证书：完成项目，成绩优异（2026.1-2026.07）。</figcaption></figure>
-            </section>
-
-            <section class="v2-section" id="tencent-6">
-              <div class="v2-section-label"><span>06</span>技术关键词</div>
-              <h4>技术关键词</h4>
-              <div class="tencent-tech">
-                <span>Python</span><span>PyTorch</span><span>3D Embedding</span><span>Contrastive Learning</span><span>Cross-modal Retrieval</span><span>Fine-tuning</span><span>Benchmark Evaluation</span>
-              </div>
-            </section>
-
-          </div>
-        </div>
-      </article>`;
-    }
 
     function galleryHTML(key) {
       const items = key === 'lunograph' ? LUNO_GALLERY : (key === 'facet' ? FACET_GALLERY : (key === 'ccfa' ? CCFA_GALLERY : []));
@@ -739,208 +947,11 @@
           </a>`).join('')}</div></div>`;
     }
 
-    function caseHTML(key) {
-      if (key === 'facet') return facetCaseHTML();
-      if (key === 'ccfa') return ccfaCaseHTML();
-      if (key === 'tencent') return tencentCaseHTML();
-      if (key !== 'lunograph') return '';
-      return `<article class="v2-prd">
-        <header class="v2-hero">
-          <div class="v2-topline"><span class="v2-status">SCIENTIFIC DRAWING AGENT · 2026</span><span>科研绘图 · 研究成图</span></div>
-          <p class="v2-summary">面向科研论文、期刊、会议与学术海报的 AI 科研图工作台</p>
-          <p class="v2-stance">过程可观察，结果可编辑。</p>
-          <dl class="v2-facts">
-            <div><dt>服务谁</dt><dd>要投顶会/期刊的论文作者、课题组和科研团队。</dd></div>
-            <div><dt>我的工作</dt><dd>研究成图生成链路的设计与落地——链路设计、输入组织、功能实现、验收口径、失败定位。</dd></div>
-          </dl>
-          <div class="v2-actions"><button class="case-gallery-btn v2-primary" data-project="lunograph">看图集 ↗</button></div>
-        </header>
-        <div class="v2-layout">
-          <nav class="v2-nav" aria-label="项目详情目录">
-            <div class="v2-nav-label">CASE STUDY · 8 SECTIONS</div>
-            <a href="#case-lunograph-1" class="active" aria-current="location"><span>01</span>项目概览</a>
-            <a href="#case-lunograph-2"><span>02</span>问题与机会</a>
-            <a href="#case-lunograph-3"><span>03</span>产品设计</a>
-            <a href="#case-lunograph-4"><span>04</span>系统架构</a>
-            <a href="#case-lunograph-5"><span>05</span>关键决策与实现</a>
-            <a href="#case-lunograph-6"><span>06</span>评测与迭代</a>
-            <a href="#case-lunograph-7"><span>07</span>最终成果</a>
-            <a href="#case-lunograph-8"><span>08</span>展望</a>
-          </nav>
-          <div class="v2-main">
 
-            <section class="v2-section" id="case-lunograph-1">
-              <div class="v2-section-label"><span>01</span>项目概览</div>
-              <h4>把研究内容变成可核对、可编辑的科研图</h4>
-              <p>LunoGraph 是面向科研论文、期刊、会议与学术海报的 AI 科研绘图系统，提供研究成图、图稿复原、视觉重构、科研图评价四大功能，将论文研究内容转化为可核对、可编辑的科研图。</p>
-              <div class="v2-pairs" style="margin-top:16px">
-                <div class="v2-pair"><h5>项目类型</h5><p>AI 产品 / Agent 系统</p></div>
-                <div class="v2-pair"><h5>业务场景</h5><p>科研论文图的生成与交付，覆盖任务/开篇、方法、方法细节、Benchmark、定性、定量、poster 七类用途。</p></div>
-              </div>
-            </section>
-
-            <section class="v2-section" id="case-lunograph-2">
-              <div class="v2-section-label"><span>02</span>问题与机会</div>
-              <h4>为什么值得做</h4>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>用户与场景</h5><p>要投顶会/期刊的论文作者、课题组与科研团队；图需进论文、答辩 PPT 与海报，后续需改标签、改尺寸、换配色。</p></div>
-                <div class="v2-pair"><h5>真实痛点</h5><p>科研插图是读者理解研究的第一入口；图读不懂，审稿人不会等到正文，图改不动，作者需在投稿前重做。作者一般具备 PPT、Illustrator、Python 能力，稀缺的是把“研究含义”翻译成“读者能读懂的视觉表达”的时间。</p></div>
-                <div class="v2-pair"><h5>现有方案不足</h5><p>结构化绘图稳定但视觉语言固定；文生图丰富但文字、表征、关系、数值不可控；位图转矢量只处理几何；文档转 PPT 优化整套演示而非单张关键图。</p></div>
-                <div class="v2-pair"><h5>AI 机会</h5><p>多模态模型已能读 PDF、看图、生图，使“先理解再画”成为可能；但“能生成”不等于“能交付”，缺一层视觉决策——先决定图该表达什么，再决定用什么画、哪些必须用真实材料、交付成什么形态。</p></div>
-                <div class="v2-pair"><h5>产品边界</h5><p>做科研图的生成与可编辑交付，不做通用 C 端设计工具；缺真实材料明确缺项，不用示意图冒充结果；参考只借视觉语言，不借数据、结论与对象身份。</p></div>
-              </div>
-            </section>
-
-            <section class="v2-section" id="case-lunograph-3">
-              <div class="v2-section-label"><span>03</span>产品设计</div>
-              <h4>六个可检查的交付步骤</h4>
-              <p>定位：过程可观察，结果可编辑。研究成图覆盖七类用途：任务/开篇、方法、方法细节、Benchmark、定性、定量、poster。生成链路拆为六个可检查的交付步骤，每步明确系统动作与用户需补充的信息。</p>
-              <ol class="v2-flow">
-                <li><span class="v2-actor">确认图意与材料缺口</span><strong>读论文</strong><p>读原文与补充，提取事实、关系、条件、材料与来源，缺项明确询问；输出论文理解结果、来源覆盖与缺失信息，每条必要内容有出处。</p></li>
-                <li><span class="v2-actor">确定阅读路径与画法</span><strong>定图意</strong><p>选阅读路径、主次、图型，给区域、对象、关系、逐字标签，写清参考借什么/不借什么；输出设计方案，每条要求有落点、每个标签有位置。</p></li>
-                <li><span class="v2-actor">区分真实材料与示意</span><strong>备材料</strong><p>数值图用真实数据 + Python，真实图按身份裁剪/嵌入，说明性素材才用图像模型；输出材料与来源，身份、参数、占地清楚，缺材料即阻塞。</p></li>
-                <li><span class="v2-actor">得到完整图稿而非素材板</span><strong>出完整图稿</strong><p>把设计变成完整构图、标签、关系、边框，必要时合成真实组件；生成结果只是候选，合成检查后才算完整图。</p></li>
-                <li><span class="v2-actor">定位问题与责任步骤</span><strong>检查</strong><p>独立读图 + 对照来源，找科学、表达、材料、尺寸问题；输出问题清单，带位置、影响、依据、责任步骤、复查条件。</p></li>
-                <li><span class="v2-actor">得到可编辑交付</span><strong>交付</strong><p>保留原设计转可编辑 PPT，支持改字、换图、改色、改箭头、版本回退；输出 PPT、渲染与对象映射，改后复查。</p></li>
-              </ol>
-              <div class="v2-figgrid">
-                <figure class="v2-figure"><img src="assets/lunograph/structured-studio.webp" alt="研究结构"><figcaption>研究结构：输入与出处、图稿与检查。</figcaption></figure>
-                <figure class="v2-figure"><img src="assets/lunograph/editor.webp" alt="编辑器"><figcaption>编辑器：结构、画布和样式面板。</figcaption></figure>
-              </div>
-            </section>
-
-            <section class="v2-section" id="case-lunograph-4">
-              <div class="v2-section-label"><span>04</span>系统架构</div>
-              <h4>三条制作路线与素材检索</h4>
-              <p>生成链路按内容性质分流到三条制作路线，模型、数据与确定性工具各司其职，参考只借视觉语言。</p>
-              <div class="v2-table-wrap" style="margin-top:16px"><table class="v2-table"><thead><tr><th>路线</th><th>谁来做</th><th>输出</th><th>边界</th></tr></thead><tbody>
-                <tr><td>说明性视觉</td><td>图像模型</td><td>示意、机制、概念插画</td><td>不冒充真实测量、实验结果或论文结论</td></tr>
-                <tr><td>定量图</td><td>真实数据 + Python</td><td>可核对的数据图与源对象</td><td>不由图像模型重画曲线、补缺值或误差</td></tr>
-                <tr><td>真实结果</td><td>确定性裁剪/合成工具</td><td>真实输入、中间、结果图像</td><td>不美化、不改写、不拿参考图当结果</td></tr>
-              </tbody></table></div>
-              <h5 style="margin:18px 0 8px;color:#293b2a;font-size:14px">素材库与参考引导</h5>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>素材参考库：论文图素材检索</h5><p>整合 3,449 张顶会论文配图，采用 BM25 + CLIP + RRF 混合检索，支持标题、作者、关键词检索及会议、年份、录取等级和视觉模式等学术元数据筛选，为 Agent 提供论文图视觉参考。</p></div>
-                <div class="v2-pair"><h5>组件与方法知识库：可编辑组件及绘图方法检索</h5><p>整合 9 个可编辑组件及 22 份绘图方法文档，支持 Agent 检索组件用法、组合逻辑与绘图方法，为视觉设计和组件组合提供参考。</p></div>
-                <div class="v2-pair"><h5>学术元数据与分级标注</h5><p>每张参考卡片关联论文原文，记录会议、年份、作者及视觉模式标签；针对 ICLR、ICML、NeurIPS 2023–2026 的 Oral / Spotlight / Best 论文主图，分别设置金、银、红色等级角标。</p></div>
-                <div class="v2-pair"><h5>参考筛选与生成约束</h5><p>检索 6–10 张候选图及筛选可编辑组件 → 选定 1–3 张主参考 → 明确借鉴与规避点 → 冻结参考图包 → 编译生成请求。</p></div>
-              </div>
-              <div class="v2-figgrid">
-                <figure class="v2-figure"><img src="assets/asset-library-search.webp" alt="素材库检索"><figcaption>素材库检索：搜 benchmark 的命中卡片，按 piece score 排序。</figcaption></figure>
-                <figure class="v2-figure"><img src="assets/asset-library-normal.webp" alt="素材库常态界面"><figcaption>常态界面：按类型、pattern、会议、年份筛选。</figcaption></figure>
-              </div>
-              <details class="v2-details"><summary>为什么是系统而不是一个绘图 Skill</summary><div class="v2-details-body"><ul class="v2-list">
-                <li><strong>Skill 的运行方式：</strong>说明、资源、脚本交给已有 Agent，由 Agent 提供上下文、工具、文件访问与执行循环。</li>
-                <li><strong>Skill 的局限：</strong>执行是会话级的；读了什么、哪步失败、花了多少、产出哪个版本，留在会话与宿主工具里，不形成可复用的资产、版本与交付记录。</li>
-                <li><strong>研究成图需要：</strong>反复改图、跨版本回退、跨任务共用来源/版本/权限/用量、交付可核对，这些由系统承载。</li>
-                <li><strong>结论：</strong>Skill 是链中的知识包，系统负责执行、状态、验收与交付；二者场景不同，不是替代关系。</li>
-              </ul></div></details>
-            </section>
-
-            <section class="v2-section" id="case-lunograph-5">
-              <div class="v2-section-label"><span>05</span>关键决策与实现</div>
-              <h4>三个不能交给模型自由发挥的地方</h4>
-              <p>生成链路有三处一旦交给模型自由发挥，科学关系就会为画面整洁度让步。</p>
-              <details class="v2-details"><summary>决策一 · 科学理解与视觉设计分离</summary><div class="v2-details-body">
-                <p><strong>问题：</strong>单模型同时读论文、定画法、出图，科学关系易为画面整洁让步——为布局对称合并本应分开的输入，为箭头走向改掉依赖方向。</p>
-                <p style="margin-top:10px"><strong>决策：</strong>理解阶段只回答“这张图必须说清什么”（事实、关系、条件、材料、来源，逐条带出处），不做图面取舍；设计阶段才决定阅读路径、主次、画法、标签与位置。</p>
-                <p style="margin-top:10px"><strong>实现与取舍：</strong>上游要求完整下传，以“每条要求都有落点”检查兜底——设计方案每个区域、对象、关系、标签都对上一条科学或用户要求，对不上不进入下一步。</p>
-              </div></details>
-              <details class="v2-details"><summary>决策二 · 三条制作路线，参考只借视觉语言</summary><div class="v2-details-body">
-                <p><strong>问题：</strong>由模型自由总结生成请求，要求易丢失。</p>
-                <p style="margin-top:10px"><strong>决策：</strong>模型画示意不画数据；参考提供布局、画法、配色、层级，不提供数据、结论、对象身份。</p>
-                <p style="margin-top:10px"><strong>实现与取舍：</strong>生成请求按固定顺序编译（画什么、逐字标签、参考角色、保留区域、画幅），缺附件、缺标签、引用不清直接拒绝编译，不静默丢图，“要求是否真进请求”可查。</p>
-              </div></details>
-              <details class="v2-details"><summary>决策三 · 完整图稿 → 保设计可编辑 PPT</summary><div class="v2-details-body">
-                <p><strong>问题：</strong>先生成一板素材再由 PPT 补全设计，会触发重新排版——字号、间距、箭头、层级改变，出现双字、双线、错位，科学关系可能在排版优化中被改。</p>
-                <p style="margin-top:10px"><strong>决策：</strong>先有完整图稿（构图、标签、关系、边框成立），再按对象拆成原生对象 + 清晰位图。</p>
-                <p style="margin-top:10px"><strong>实现与取舍：</strong>PPT 锁住图稿比例、区域、位置、层级，只做替换不重新全局排版，替换区清理旧字旧线、区域外不乱动；复杂插图保留清晰位图但位置层级不变；改字、换图、改色、改箭头、回退后重新渲染复查。部分区域保留位图，是“能改”的必要成本。</p>
-              </div></details>
-            </section>
-
-            <section class="v2-section" id="case-lunograph-6">
-              <div class="v2-section-label"><span>06</span>评测与迭代</div>
-              <h4>分层证据验收与异常处理</h4>
-              <p>交付判定不靠单一总分，靠分层证据：内容是否成立、图稿是否成立、PPT 是否可改、运行是否留下事实。11 个方面逐项有状态、位置、出错环节，是贯穿每一步的交付核对表。其中内容与科学、图稿与视觉、交付与操作三组，对应简历中的“内容、图稿、交付三层评测标准”；最终检查、评价修复与运行三个方面，负责跨层复核、修订复查与运行记录。</p>
-              <div class="v2-table-wrap" style="margin-top:16px"><table class="v2-table"><thead><tr><th>方面</th><th>核对什么</th><th>怎么判</th><th>失败怎么办</th></tr></thead><tbody>
-                <tr><td colspan="4" style="background:#f5f6ef;color:#2f5b43;font-weight:600">内容与科学</td></tr>
-                <tr><td>内容</td><td>目的、重点、必要项齐；原文与图内补充分清；没有编数、漏关系或搬参考答案</td><td>程序核对精确值、引用、文件和来源；来源逐条回查；缺证据标缺失</td><td>回退补材料；缺证据标缺失</td></tr>
-                <tr><td>科学图像</td><td>输入、输出尽量真实；身份、时刻/视角、条件、ROI 和尺度对应；科研像素未被美化</td><td>对照原始材料身份和授权处理；看像素、ROI、尺度；不靠模型自评</td><td>回材料/身份阶段；不能用“像的”替代</td></tr>
-                <tr><td colspan="4" style="background:#f5f6ef;color:#2f5b43;font-weight:600">图稿与视觉</td></tr>
-                <tr><td>图稿</td><td>完整构图、文字、关系和边框俱全；真实材料融合；突出重点且有研究特色</td><td>先独立读图（只给图，不给答案），看能不能读懂；再对照来源核对六维：科学、可理解性、视觉、材料、制作、尺寸</td><td>归因到理解/设计/材料/生成；必须修的错误进修订</td></tr>
-                <tr><td>版式</td><td>同组框上下左右对齐，间距、尺寸、线宽统一；清楚、紧凑，不靠删内容求整齐</td><td>程序检查几何、对齐、字号；按论文实际纸面尺寸渲染再读</td><td>回版式/图稿；不靠缩字或删内容</td></tr>
-                <tr><td>箭头</td><td>优先直线，必要时短正交；端点、方向正确，无无意义弯曲、穿字和错乱</td><td>对照设计的关系端点和方向；检查交叉、穿字、多余连接</td><td>回设计/生成阶段；多余关系进检查清单</td></tr>
-                <tr><td>风格</td><td>源参考配色可选，颜色身份一致；图标和表示语言协调，详略得当</td><td>对照参考图包的借用范围；检查颜色语义、灰度、色盲可辨；不迁移参考的科学内容</td><td>回设计/参考选择；纯审美偏好只记录</td></tr>
-                <tr><td colspan="4" style="background:#f5f6ef;color:#2f5b43;font-weight:600">交付与操作</td></tr>
-                <tr><td>PPT</td><td>保留图稿比例、区域、设计；无重复文字/线条；位图清晰，原生对象与位图范围明确</td><td>程序检查对象映射；实际打开 PPT 看对象，不看“导出成功”</td><td>回 PPT 规格/工具；未恢复范围明确写</td></tr>
-                <tr><td>实际操作</td><td>真改字、换图、改色、改箭头、版本回退；核对没有误改其他科学内容</td><td>每项操作留前后版本 + 渲染；检查目标确实改变、其他科学内容未变</td><td>回工具/规格；不能把“能导出”当“能改”</td></tr>
-                <tr><td colspan="4" style="background:#f5f6ef;color:#2f5b43;font-weight:600">最终检查与运行</td></tr>
-                <tr><td>最终检查</td><td>逐层、合成、实际纸面尺寸；无乱码/伪公式、无必要页首页尾/装饰和画法冲突</td><td>逐层看 + 合成看 + 按论文物理宽度看字号和可读性</td><td>回出错环节；不用“AI 检测分”代替视觉判断</td></tr>
-                <tr><td>评价修复</td><td>问题位置、影响、出错环节、改法和复查条件明确；修后实际图更好且科学保持</td><td>每个问题带位置/影响/依据/出错环节/允许改动/复查条件；修后看新图和保护项</td><td>不在无证据时声称修复；仍失败保留原样</td></tr>
-                <tr><td>运行</td><td>权限、重复提交不出错、失败、取消、重启、中断后继续、受控下载、版本与用量正确；未知不重放</td><td>调用记录、版本记录、真实用量；未知标 unknown，不写 0；版本回退不删记录</td><td>报告失败/未知；不自动重放；不覆盖原答</td></tr>
-              </tbody></table></div>
-              <p class="v2-boundary" style="margin-top:16px"><strong>科学先过，审美只建议。</strong>视觉通过不能补偿科学错误，科学正确也不自动等于表达成立。判定分通过/待修/不确定三态：证据逐项对上为通过，违反事实、必要内容、身份、关系方向、逐字标签或材料保真为待修，证据不足判不确定、回补来源。</p>
-              <p class="v2-note" style="margin-top:16px"><strong>修订有界：</strong>修订是原因明确的新调用，单轮、一次一项，带范围、预算与停止条件（预算耗尽、状态未知、目标不支持、修后无改善即停）；保留有效阶段、正确区域与真实材料，不整图重画；修后核对实际新图与保护项，仍失败保留原样并写明未解决。</p>
-              <h5 style="margin:18px 0 8px;color:#293b2a;font-size:14px">异常处理案例 · DynTrace 方法总图（修复前后对照）</h5>
-              <div class="v2-figgrid">
-                <figure class="v2-figure"><img src="assets/dyntrace-real.webp" alt="DynTrace 方法总图修复前"><figcaption>修复前：科学表达、信息表达、图形语义三层问题并存。</figcaption></figure>
-                <figure class="v2-figure"><img src="assets/lunograph/dyntrace-fixed.webp" alt="DynTrace 方法总图修复后"><figcaption>修复后：数据流逻辑补全、装饰元素语义化、实体与时间标记跨区统一。</figcaption></figure>
-              </div>
-              <div class="v2-pairs" style="margin-top:16px">
-                <div class="v2-pair"><h5>现象 · 科学表达</h5><p>WAFT 运动分析（背景光流 → 残余运动 → 对象候选/点种子）、DA3 到几何重建、DTV 世界轨迹 → 投影 → 掩码箭头的数据流逻辑不清，读者易误解算法。</p></div>
-                <div class="v2-pair"><h5>现象 · 信息表达</h5><p>装饰性重复元素不传递方法信息，如重复的相机图标；应改为有语义的 Camera Behavior（Stable / Translate / Zoom）。</p></div>
-                <div class="v2-pair"><h5>现象 · 图形语义</h5><p>实体 ID、颜色、时间标记跨区不一致：obj1 在中部示例与 DTG 关系图代表不同对象；Stage 1/2 时间序列与对象外观不统一。</p></div>
-              </div>
-              <div class="v2-pairs" style="margin-top:16px">
-                <div class="v2-pair"><h5>定位</h5><p>科学表达归设计/材料阶段（关系与必要内容），信息表达归检查末检（删无意义装饰），图形语义归设计/检查（跨区身份对应、颜色身份）；先查附件与约束是否真进请求，设计正确而图面未表达时只确认输入-输出不一致。</p></div>
-                <div class="v2-pair"><h5>处理</h5><ul class="v2-list">
-                  <li>统一实体 ID/颜色/时间标记（t₁…t_k + 省略号）。</li>
-                  <li>补几何与运动的数学逻辑。</li>
-                  <li>三种几何动态证据（对象轨迹/相机行为/关系演化）并列成结构。</li>
-                  <li>问题送回出错阶段的通用逻辑，修后复查得到修复后图。</li>
-                </ul></div>
-              </div>
-            </section>
-
-            <section class="v2-section v2-review" id="case-lunograph-7">
-              <div class="v2-section-label"><span>07</span>最终成果</div>
-              <h4>业务价值 · 创新点 · 个人贡献</h4>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>业务价值</h5><p>科研插图是读者理解研究的第一入口，但作者稀缺的是把研究含义翻译成专业视觉表达的时间，图改不动就要在投稿前重做。LunoGraph 把内容理解、视觉设计、可编辑交付与质量检查做成一条可控链路，让科研图既正确专业又能继续修改，降低返工成本、改善投稿体验。</p></div>
-                <div class="v2-pair"><h5>已实现</h5><ul class="v2-list">
-                  <li>研究成图按七类用途交付。</li>
-                  <li>完整图稿可转保留设计的可编辑 PPT（改字、换图、改色、改箭头、回退）。</li>
-                  <li>一次请求留下阶段、调用、决策、失败点与用量记录，可回查。</li>
-                </ul></div>
-                <div class="v2-pair"><h5>创新点</h5><ul class="v2-list">
-                  <li>视觉决策先于视觉生成：先理解内容核心与视觉目标、规划视觉故事，再决定画法，而非从 prompt 直接出图。</li>
-                  <li>混合可编辑机制：按元素用途选择原生对象、可编辑图标、图表或高清图片，不追求全矢量化，兼顾可编辑与视觉质量。</li>
-                  <li>内容与表达解耦：科学内容、布局、配色、图标分离，参考只借视觉语言，保内容改排版、保布局换风格不污染数据。</li>
-                  <li>生成—检查—修正闭环：分层证据验收 + 自动审查修正，科学先过、审美只建议，交付可核对、可回退。</li>
-                </ul></div>
-                <div class="v2-pair"><h5>个人贡献</h5><ul class="v2-list">
-                  <li>研究成图生成链路的设计与落地——链路设计、输入组织、功能实现、验收口径与失败定位，把“理解 → 设计 → 材料 → 生成 → 检查 → 交付”做成可核对、可回退的闭环。</li>
-                  <li>建设素材库，设计参考库混合检索方案，支撑参考引导构图。</li>
-                </ul></div>
-              </div>
-              <div class="v2-actions" style="margin-top:16px"><button class="case-gallery-btn v2-primary" data-project="lunograph">看产品界面与图集 ↗</button></div>
-              <p class="v2-lesson">验收不是最后一眼，是产品设计的一部分。</p>
-            </section>
-
-            <section class="v2-section" id="case-lunograph-8">
-              <div class="v2-section-label"><span>08</span>展望</div>
-              <h4>未来展望</h4>
-              <div class="v2-pairs">
-                <div class="v2-pair"><h5>审美校准</h5><p>审美判断需人工偏好校准，固定规则加权分不等于审美能力。</p></div>
-                <div class="v2-pair"><h5>持续验证</h5><p>以真实论文案例持续验证生成链路的科学保持与可编辑性。</p></div>
-                <div class="v2-pair"><h5>素材引导</h5><p>优化素材库的视觉参考引导。</p></div>
-              </div>
-            </section>
-
-          </div>
-        </div>
-      </article>`;    }
-
+    const caseStore = document.getElementById('caseStore');
+    const returnCases = () => {
+      modalContent.querySelectorAll('[data-case]').forEach((node) => caseStore.appendChild(node));
+    };
     function bindCaseNav() {
       const links = [...modalContent.querySelectorAll('.v2-nav a')];
       const secs = [...modalContent.querySelectorAll('.v2-main .v2-section[id]')];
@@ -954,7 +965,16 @@
 
     function renderProject(key, mode = 'case') {
       modalTitle.textContent = key === 'lunograph' ? '科研绘图 Agent' : (key === 'facet' ? 'Facet Studio' : (key === 'ccfa' ? 'CCFA-Skills' : (key === 'tencent' ? '腾讯游戏引擎图形学远程课题（AI+PCG-LLM 课题组）' : '')));
-      modalContent.innerHTML = mode === 'gallery' ? galleryHTML(key) : caseHTML(key);
+      if (mode === 'gallery') {
+        returnCases();
+        modalContent.innerHTML = galleryHTML(key);
+      } else {
+        const node = Array.from(caseStore.children).find((item) => item.dataset.case === key);
+        if (!node) return;
+        node.querySelectorAll('img[data-src]').forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+        returnCases();
+        modalContent.replaceChildren(node);
+      }
       if (!projectDialog.open) projectDialog.showModal();
       projectDialog.scrollTop = 0;
       modalContent.scrollTop = 0;
@@ -977,15 +997,11 @@
       const r = e.target.closest('.case-return-btn'); if (r) renderProject(r.dataset.project, 'case');
     });
 
-    const localAnswers = [
-      { keys: ['实习经历', '实习', 'inkmind', '砚思', '北大', '孵化', 'mvp'], title: '实习经历', html: '<span class="kb-line">砚思智能科技有限公司（InkMind.AI） | AI 产品研发实习生 | 2026.08–2026.11</span><p>北京大学数字视频编解码技术国家工程实验室团队创立</p><ul><li>负责科研绘图 Agent LunoGraph 中生图链路的功能设计与落地，覆盖生成策略、检索方案与评测标准的设计；</li><li>参与开源科研 Skill 家族 CCFA-Skills 的科研绘图模块优化；</li><li>承担垂直领域 AI Agent 保研助手的调研与 MVP 骨架交付。</li></ul>' },
-      { keys: ['腾讯课题经历', '课题经历', '腾讯', '课题', '3d', '多模态检索'], title: '腾讯课题经历', html: '<p>参与 3D 多模态检索方向研究，围绕 SOTA 模型开展技术调研、实验复现与检索效果评测，分析模型能力边界与适用场景。</p>' },
-      { keys: ['ai 实践', '其他经历', '黑客松', 'hackathon', 'ai4s', 'xbotpark', '获奖'], title: 'AI 实践', html: '<span class="kb-lead">黑客松与 AI4S 实践</span><span class="kb-sub">A. AI 原型 Hackathon</span><p>2025.11 xbotpark-华南理工 三等奖，软件赛道前三</p><p>面向家长的儿童行为困难识别反馈系统，能实时识别儿童日常行为、快速反馈/引导儿童困难、儿童模糊对话/求助反馈；</p><p>2025.12 xbotpark-港城 优秀奖</p><p>面向听力需求如听力下降/听障等人群的 AI 辅助眼镜，能实时识别多说话人声源并进行说话内容视觉归属，分析说话人语气、情感。</p><span class="kb-sub">B. AI4S &amp; Technical Practice</span><p>硕士在校期间，围绕医学影像、生物信息学与具身智能开展 AI 实践，涉及</p><ul><li>U-Net 残差注意力优化的肺部病灶识别</li><li>生信顶会 SpareFLIM （克服荧光寿命成像中的光子和时空稀疏度模型）的协同注意力优化</li><li>眼底病变辅助诊断 Agent</li><li>基于在线强化学习的人体运动学跳跃仿真模拟</li><li>VLM 经验驱动的抓取机器人</li></ul>' },
-      { keys: ['教育经历', '教育', '学历', '电子信息', '生物医学工程', '湖北大学', '本科', '硕士', '2027'], title: '教育经历', html: '<span class="kb-line">香港城市大学（东莞）| 生物医学工程（电子信息）| 硕士</span><p>聚焦 AI4S 与机器人学等方向，系统开展深度学习、多模态模型及智能体相关实践，完成医学影像、生物信息学与具身智能等课程项目。</p><span class="kb-line">湖北大学 | 化学工程与工艺 | 本科</span><p>拓展计算机学科知识体系，自主学习数据结构、计算机网络、操作系统、计算机组成原理等课程及前后端开发，参与全国大学生算法竞赛与软件项目实践。</p>' },
-      { keys: ['agent engineering', 'agent', '工作流', '编排', '上下文组织', '工具调用', '状态管理'], title: 'Agent Engineering', html: '<span class="kb-lead">从模型调用，到可靠的任务执行系统</span><p>Agent 的核心不在于让模型多轮思考，而在于让模型在明确的目标、上下文、工具和约束下，可靠地推进任务。好的 Agent Engineering，是把不确定的模型能力组织成可执行、可观察、可评估、可恢复的工作流。</p><ul><li>Workflow First：先拆任务与状态，再决定模型参与哪些环节；复杂任务分阶段编排，简单任务优先使用确定性逻辑。</li><li>Context &amp; Tool Design：按任务组织上下文、知识与工具接口，明确输入输出、权限和失败边界。</li><li>Observability：记录阶段状态、模型与工具调用、耗时、Token、异常及中间产物，让运行过程可追踪。</li><li>Evaluation &amp; Control：围绕真实任务定义验收标准，在关键节点设置校验、人工确认与失败回退，而不是只评价最终回答是否流畅。</li></ul>' },
-      { keys: ['产品论', '产品设计', '产品价值', '产品', '交付标准'], title: '产品论', html: '<span class="kb-lead">从真实问题出发，而不是只从模型能力出发</span><p>AI 产品不是给现有流程套一层对话框，而是重新判断哪些环节值得交给 AI、哪些必须由确定性工具完成、哪些决策应该留给人。产品设计的核心，是把用户目标转化为清晰的任务流程、交付标准和可验证的价值。</p><ul><li>先定义问题，再选择技术：识别用户、场景与真实摩擦，判断 AI 是否带来确定性方案难以提供的增量。</li><li>围绕完整任务设计体验：不止关注生成结果，也设计输入、等待、过程反馈、修改、验收与版本管理。</li><li>明确能力边界与责任归属：区分真实数据与生成内容、自动执行与人工确认；不确定时允许追问、暂停或回退。</li><li>用结果而非演示评价产品：从正确性、可理解性、可编辑性、完成效率与失败成本等维度定义交付质量，并持续收集反馈迭代。</li></ul>' },
-      { keys: ['rag 方法论', 'rag', '向量检索', '引用溯源', '召回', '检索评测', '方法论'], title: 'RAG 方法论', html: '<span class="kb-lead">检索的价值，不是给模型更多资料，而是给它正确的证据</span><p>RAG 不等于「向量数据库 + Prompt」。它解决的是模型在特定任务中需要什么知识、如何找到可信材料、如何组织有效上下文，以及如何让结论有据可查。检索质量决定证据上限，上下文组织影响模型能否正确使用证据，最终仍要回到任务效果与事实可靠性。</p><ul><li>检索要匹配知识形态：关键词、语义、结构化元数据和多模态特征各有适用场景，混合检索比盲目依赖单一相似度更灵活。</li><li>召回不等于可用：候选结果还需要筛选、排序、去噪与上下文组织；检索策略应由任务、置信度和成本共同决定。</li><li>证据必须保留边界：来源、版本与适用范围应可追溯；没有检索到，不代表事实不存在，更不能用模型生成补齐证据缺口。</li><li>评估端到端效果：同时关注检索相关性、答案忠实度、正确性、引用质量与响应成本，而不只看 Recall 或向量相似度。</li></ul>' }
-    ];
+    const localAnswers = Array.from(document.querySelectorAll('#answerStore > [data-keys]')).map((node) => ({
+      keys: node.dataset.keys.split('|'),
+      title: node.dataset.title,
+      html: node.innerHTML,
+    }));
     function findLocalAnswer(q) {
       const s = q.trim().toLowerCase();
       const scored = localAnswers.map(it => ({ ...it, score: it.keys.reduce((a,k)=>a+(s.includes(k.toLowerCase())?k.length:0),0) })).sort((a,b)=>b.score-a.score);
